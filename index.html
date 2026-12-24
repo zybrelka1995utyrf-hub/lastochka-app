@@ -508,6 +508,14 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 #dSeen .dlg{overflow-y:auto}
 #lightbox #lbSeen{top:auto;right:auto;left:50%;width:auto;height:auto;border-radius:22px;padding:10px 18px;white-space:nowrap;background:#000b;font-size:15px}
 
+/* что нового */
+#dNews .dlg{overflow-y:auto;max-height:86dvh}
+.nw{border-top:1px solid var(--line);padding-top:10px}.nw:first-of-type{border-top:0;padding-top:0}
+.nwh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px}.nwh b{font-size:17px}.nwh span{color:var(--mute);font-size:14px}
+.nwh i{font-style:normal;font-size:12px;font-weight:700;background:var(--acc);color:#fff;border-radius:10px;padding:1px 8px}
+.nw ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4}
+#newsBtn{position:relative}#newsBtn.dot::after{content:'';position:absolute;top:8px;right:12px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -704,6 +712,7 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
   <button type="button" class="btn sec wide" id="premBtn">⭐ Премиум</button>
   <div class="invite"><b>Моя ссылка для друзей</b><div class="lnk"><span class="myLink"></span><button type="button" class="btn pri" data-share>Отправить</button></div></div>
   <p class="muted" id="setMail"></p>
+  <button type="button" class="btn sec wide" id="newsBtn">🆕 Что нового</button>
   <p class="hint" id="verLine" style="text-align:center;margin:0"></p>
   <div class="btns"><button type="button" class="btn danger" id="logout">Выйти</button><button class="btn pri">Сохранить</button></div>
 </form></dialog>
@@ -729,6 +738,7 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
   <div class="btns"><button type="button" class="btn sec" data-close>Отмена</button><button type="button" class="btn pri" id="cfOk"></button></div>
 </div></dialog>
 
+<dialog id="dNews"><div class="dlg" id="newsBody"></div></dialog>
 <dialog id="dSeen"><div class="dlg" id="seenBody"></div></dialog>
 <dialog id="dMedia"><div class="dlg md">
   <div class="dhead"><h3>Медиа, файлы и ссылки</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -794,6 +804,6 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=a250fc0d05"></script>
+<script src="app.js?v=ed5a200de9"></script>
 </body>
 </html>
