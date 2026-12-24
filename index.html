@@ -652,8 +652,11 @@ form.compose:has(+ .emo:not([hidden])){padding-bottom:8px}
 .lbrate{position:absolute;z-index:3;right:calc(env(safe-area-inset-right,0px) + 16px);bottom:calc(env(safe-area-inset-bottom,0px) + 90px);display:none;background:#000a;color:#fff;font-size:15px;padding:8px 12px;border-radius:16px;border:1px solid #fff5}
 #lightbox.isvid .lbrate{display:block}
 aside .plbar{background:transparent;color:inherit;border-bottom-color:#ffffff1f}aside .plgo b{color:inherit}aside .plgo>span{color:inherit;opacity:.7}.plgo{color:inherit}
-.ptag{margin-left:5px;font-size:.78em;font-weight:700;color:var(--acc);white-space:nowrap;letter-spacing:.01em}
-aside .ptag{color:#ffb38f}.row.on .ptag{color:inherit;opacity:.9}
+.ptag{margin-left:5px;font-size:.78em;font-weight:800;white-space:nowrap;letter-spacing:.01em;color:#b8860b;
+ background:linear-gradient(100deg,#a8740a 0%,#d9a521 35%,#f3cf5a 50%,#d9a521 65%,#a8740a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+aside .ptag,:root[data-theme=dark] .ptag{background:linear-gradient(100deg,#e9b93a 0%,#ffe082 50%,#e9b93a 100%);-webkit-background-clip:text;background-clip:text}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ptag{background:linear-gradient(100deg,#e9b93a 0%,#ffe082 50%,#e9b93a 100%);-webkit-background-clip:text;background-clip:text}}
+.row.on .ptag{background:none;-webkit-text-fill-color:#fff2a8;color:#fff2a8}
 
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
@@ -976,6 +979,6 @@ aside .ptag{color:#ffb38f}.row.on .ptag{color:inherit;opacity:.9}
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=94f9cefd03"></script>
+<script src="app.js?v=461e66081e"></script>
 </body>
 </html>
