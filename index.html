@@ -192,10 +192,10 @@ dialog::backdrop{background:#000a}
 #lightbox{background:#000;width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0}
 #lightbox img{width:100%;height:100%;object-fit:contain}
 #lightbox{margin:0;padding:0;inset:0;border:0;overflow:hidden;touch-action:none}
-#lightbox button{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 14px);width:48px;height:48px;border-radius:50%;background:#0009;color:#fff;border:1px solid #fff6}
-#lightbox button svg{width:26px;height:26px}
-#lightbox img{transition:transform .15s}
-#lightbox .lbhint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center;color:#fffa;font-size:13px;pointer-events:none}
+#lightbox [data-close]{width:48px;height:48px;border-radius:50%;background:#0009;color:#fff;border:1px solid #fff6;flex:none}
+#lightbox [data-close] svg{width:26px;height:26px}
+#lightbox img{transform-origin:center center;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#lightbox .lbhint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;color:#fffa;font-size:13px;pointer-events:none}
 .hi{background:#ffe600;color:#17181f;border-radius:3px}
 @media(max-width:780px){
 .app{grid-template-columns:minmax(0,1fr)}
@@ -506,7 +506,7 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 .sh{font-weight:700;font-size:14px;margin:8px 0 0}
 .lbseen{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 48px);z-index:2;background:#000a;color:#fff;border:1px solid #fff5;border-radius:20px;padding:9px 16px;font-size:15px;font-weight:600}
 #dSeen .dlg{overflow-y:auto}
-#lightbox #lbSeen{top:auto;right:auto;left:50%;width:auto;height:auto;border-radius:22px;padding:10px 18px;white-space:nowrap;background:#000b;font-size:15px}
+#lightbox #lbSeen{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 128px);left:50%;transform:translateX(-50%);border-radius:22px;padding:10px 18px;white-space:nowrap;background:#000b;color:#fff;border:1px solid #fff5;font-size:15px;font-weight:600;z-index:3}
 
 /* что нового */
 #dNews .dlg{overflow-y:auto;max-height:86dvh}
@@ -533,6 +533,18 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 .bgs i{display:block;width:100%;aspect-ratio:1;border-radius:10px;border:2px solid var(--line)}
 .bgs button.on i{border-color:var(--acc)}.bgs button.on{color:var(--ink);font-weight:600}
 .sw button.lock{opacity:.45;position:relative}.sw button.lock::after{content:'⭐';position:absolute;right:-4px;top:-6px;font-size:13px}
+
+/* просмотр фото: панели и увеличение */
+.lbtop{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;flex-direction:row-reverse;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 14px) calc(env(safe-area-inset-right,0px) + 14px) 24px 16px;background:linear-gradient(#000a,#0000);transition:opacity .2s}
+.lbinfo{flex:1;color:#fff;display:flex;flex-direction:column;min-width:0}.lbinfo b{font-size:16px}.lbinfo small{font-size:13px;opacity:.75}
+.lbbar{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:space-around;gap:2px;padding:20px 6px calc(env(safe-area-inset-bottom,0px) + 12px);background:linear-gradient(#0000,#000b);transition:opacity .2s}
+.lbbar button{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:12px;min-width:58px;padding:6px 2px;border-radius:12px}
+.lbbar button:active{background:#fff2}.lbbar svg{width:24px;height:24px}
+#lightbox.nomsg .lbbar .mo,#lightbox.isvid .lbbar,#lightbox.isvid .lbhint,#lightbox.isvid #lbSeen{display:none}
+#lightbox.noui .lbtop,#lightbox.noui .lbbar,#lightbox.noui #lbSeen,#lightbox.noui .lbhint{opacity:0;pointer-events:none}
+#lightbox.zoomed .lbhint{display:none}
+#lightbox .lbhint{animation:lbh 4s forwards}@keyframes lbh{0%,70%{opacity:1}100%{opacity:0}}
+#lightbox video{position:absolute;inset:0}
 
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
@@ -776,7 +788,18 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
   <button type="button" class="btn pri" id="pkSend">Отправить</button>
   <div class="pkview" id="pkView" hidden><img id="pkImg" alt="Предпросмотр"><video id="pkVid" controls playsinline hidden></video><button type="button" class="pkchk big" id="pkVChk" aria-label="Выбрать"></button><button type="button" class="pkx" id="pkVX" aria-label="Закрыть предпросмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="lbhint">Нажмите на фото или смахните вниз, чтобы вернуться</div></div>
 </div></dialog>
-<dialog id="lightbox"><img id="lbImg" alt="Фото"><video id="lbVid" controls playsinline hidden></video><button type="button" class="lbseen" id="lbSeen" hidden></button><div class="lbhint">Нажмите или смахните вниз, чтобы закрыть</div><button class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="lightbox"><img id="lbImg" alt="Фото" draggable="false"><video id="lbVid" controls playsinline hidden></video>
+<div class="lbtop"><button class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="lbinfo" id="lbInfo"></div></div>
+<button type="button" class="lbseen" id="lbSeen" hidden></button>
+<div class="lbbar" id="lbBar">
+ <button type="button" data-lb="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Скачать</button>
+ <button type="button" data-lb="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Поделиться</button>
+ <button type="button" data-lb="fwd" class="mo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg>Переслать</button>
+ <button type="button" data-lb="fav" class="mo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>В избранное</button>
+ <button type="button" data-lb="go" class="mo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg>В чате</button>
+</div>
+<div class="lbhint">Дважды нажмите или разведите пальцы, чтобы приблизить</div>
+</dialog>
 
 <dialog id="dAv"><div class="dlg">
   <div class="dhead"><h3 id="avH">Фото профиля</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -824,6 +847,6 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=c3a4110c8a"></script>
+<script src="app.js?v=2339b07e70"></script>
 </body>
 </html>
