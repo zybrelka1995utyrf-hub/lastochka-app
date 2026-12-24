@@ -480,6 +480,34 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 .attmenu{left:auto;right:58px}
 @media (max-width:420px){form.compose{gap:4px;padding-left:6px;padding-right:6px}form.compose .pill .ico{width:38px;min-width:38px}form.compose .pill textarea{padding:12px 2px}}
 
+/* медиа чата и «кто прочитал» */
+#dMedia{width:min(560px,calc(100vw - 16px))}
+#dMedia .dlg{height:min(86dvh,760px);overflow:hidden}
+#mdQ{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:10px 14px;font-size:16px}
+.mdtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:none}
+.mdtabs button{flex:none;padding:8px 12px;border-radius:18px;font-size:14px;font-weight:600;color:var(--mute);background:var(--them)}
+.mdtabs button.on{background:var(--acc);color:#fff}
+.mdbody{flex:1;overflow-y:auto;min-height:0;overscroll-behavior:contain;margin:0 -4px;padding:0 4px}
+.mdh{position:sticky;top:0;z-index:1;background:var(--bg);font-weight:700;font-size:14px;margin:0;padding:10px 2px 6px}
+.mdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.mdc{position:relative;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#222;padding:0}
+.mdc img{width:100%;height:100%;object-fit:cover;display:block}
+.mdv{position:absolute;left:4px;bottom:4px;display:flex;gap:3px;align-items:center;background:#0009;color:#fff;font-size:12px;border-radius:6px;padding:1px 6px}
+.mdv svg{width:12px;height:12px}
+.mdvm .mdv{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);font-size:14px;padding:4px 10px}
+.mdlist{display:flex;flex-direction:column;gap:2px}
+.mdrow{display:flex;gap:10px;align-items:center;padding:8px 6px;border-radius:10px;text-align:left;color:inherit;text-decoration:none}
+.mdrow:hover{background:var(--them)}
+.mdrow>svg,.lnico{flex:none;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;padding:9px}
+.lnico{padding:0;font-size:17px}
+.mdrow .mid{display:flex;flex-direction:column;min-width:0}.mdrow b{font-size:15px;word-break:break-all}
+.mdrow small{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnu{color:var(--acc)}
+.sh{font-weight:700;font-size:14px;margin:8px 0 0}
+.lbseen{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 48px);z-index:2;background:#000a;color:#fff;border:1px solid #fff5;border-radius:20px;padding:9px 16px;font-size:15px;font-weight:600}
+#dSeen .dlg{overflow-y:auto}
+#lightbox #lbSeen{top:auto;right:auto;left:50%;width:auto;height:auto;border-radius:22px;padding:10px 18px;white-space:nowrap;background:#000b;font-size:15px}
+
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -701,6 +729,15 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
   <div class="btns"><button type="button" class="btn sec" data-close>Отмена</button><button type="button" class="btn pri" id="cfOk"></button></div>
 </div></dialog>
 
+<dialog id="dSeen"><div class="dlg" id="seenBody"></div></dialog>
+<dialog id="dMedia"><div class="dlg md">
+  <div class="dhead"><h3>Медиа, файлы и ссылки</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <input type="search" id="mdQ" placeholder="Поиск по файлам, ссылкам, подписям" autocomplete="off">
+  <div class="mdtabs" id="mdTabs"><button type="button" data-t="ph" class="on">Фото</button><button type="button" data-t="vd">Видео</button><button type="button" data-t="fl">Файлы</button><button type="button" data-t="ln">Ссылки</button><button type="button" data-t="au">Голосовые</button></div>
+  <div class="mdbody" id="mdBody"></div>
+  <p class="muted" id="mdState" style="text-align:center;margin:8px 0"></p>
+  <button type="button" class="btn sec" id="mdMore" hidden>Загрузить более ранние</button>
+</div></dialog>
 <dialog id="dPick"><div class="dlg pick">
   <div class="dhead"><h3 id="pkH">Выбрано: 0</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="pkgrid" id="pkGrid"></div>
@@ -709,7 +746,7 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
   <button type="button" class="btn pri" id="pkSend">Отправить</button>
   <div class="pkview" id="pkView" hidden><img id="pkImg" alt="Предпросмотр"><video id="pkVid" controls playsinline hidden></video><button type="button" class="pkchk big" id="pkVChk" aria-label="Выбрать"></button><button type="button" class="pkx" id="pkVX" aria-label="Закрыть предпросмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="lbhint">Нажмите на фото или смахните вниз, чтобы вернуться</div></div>
 </div></dialog>
-<dialog id="lightbox"><img id="lbImg" alt="Фото"><video id="lbVid" controls playsinline hidden></video><div class="lbhint">Нажмите или смахните вниз, чтобы закрыть</div><button class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="lightbox"><img id="lbImg" alt="Фото"><video id="lbVid" controls playsinline hidden></video><button type="button" class="lbseen" id="lbSeen" hidden></button><div class="lbhint">Нажмите или смахните вниз, чтобы закрыть</div><button class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
 
 <dialog id="dAv"><div class="dlg">
   <div class="dhead"><h3 id="avH">Фото профиля</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -757,6 +794,6 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=2681f42a3d"></script>
+<script src="app.js?v=a250fc0d05"></script>
 </body>
 </html>
