@@ -659,6 +659,19 @@ aside .ptag,:root[data-theme=dark] .ptag{background:linear-gradient(100deg,#e9b9
 .row.on .ptag{background:none;-webkit-text-fill-color:#fff2a8;color:#fff2a8}
 .cb.spk.on{background:#fff;color:#17181f}
 
+/* голосовое текстом */
+.sttb{flex:none;font-size:13px;font-weight:800;border-radius:10px;padding:4px 8px;background:var(--accSoft);color:var(--acc);line-height:1.2;margin-left:4px}
+.msg.me .sttb{background:#ffffff33;color:#fff}.sttb.on{background:var(--acc);color:#fff}.msg.me .sttb.on{background:#fff;color:var(--acc)}
+.voice .vrate{margin-left:auto}.voice .vrate+.sttb{margin-left:4px}.voice:not(.on) .sttb{margin-left:auto}
+.vtx{margin-top:6px;font-size:.95em;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;max-width:min(320px,70vw)}
+.vtx i{opacity:.7}.vtx.load{display:flex;align-items:center;gap:8px;opacity:.85;font-size:.88em}
+.vtx.load .uplspin{position:relative;inset:auto;width:16px;height:16px;flex:none;border-width:2px}
+.vtx small{opacity:.75}
+.msg.vmm .vmstt{position:absolute;right:-6px;top:calc(min(220px,58vw) - 34px);background:#000a;color:#fff;z-index:3;border:1.5px solid #fff8}.msg.vmm .vmstt.on{background:var(--acc);color:#fff}
+.msg.vmm .vtx{background:var(--them);color:var(--ink);border-radius:14px;padding:8px 11px}.msg.me.vmm .vtx{background:var(--acc);color:#fff}
+.msg.vmm .vtx{margin-bottom:24px}
+.biobox{width:100%;box-sizing:border-box;text-align:left;background:var(--them);border-radius:14px;padding:10px 14px;margin:8px 0 4px}.biobox small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}.biobox p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -981,6 +994,6 @@ aside .ptag,:root[data-theme=dark] .ptag{background:linear-gradient(100deg,#e9b9
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=ecbf65e1a8"></script>
+<script src="app.js?v=e75b013791"></script>
 </body>
 </html>
