@@ -420,6 +420,14 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
 .gav .av i{border-color:var(--bg)}
 .msg .gav{width:34px;height:34px;line-height:0}
 
+/* @упоминания */
+.mnbox{position:relative;z-index:5;margin:0 8px -1px;max-height:260px;overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -6px 20px #0002;padding:4px}
+.mni{display:flex;gap:10px;align-items:center;width:100%;padding:6px 8px;border-radius:10px;text-align:left}
+.mni.on,.mni:hover{background:var(--them)}.mni small{color:var(--mute)}
+.ment{color:var(--acc);font-weight:600;cursor:pointer}.ment.me{background:var(--accSoft);border-radius:4px;padding:0 2px}
+.msg.me .ment{color:inherit;text-decoration:underline}
+.badge.at{margin-right:4px}
+
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -536,6 +544,7 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
         </div>
       </div>
       <div class="blkbar" id="blkBar" hidden><span>Вы заблокировали этого человека</span><button type="button" class="btn sec" id="blkUn">Разблокировать</button></div>
+      <div class="mnbox" id="mnBox" hidden></div>
       <form class="compose" id="form">
         <label class="ico ghost attach" id="attBtn" title="Отправить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg><input type="file" id="file" accept="image/*" aria-label="Отправить фото или GIF"></label>
         <button type="button" class="ico ghost" id="emoBtn" title="Эмодзи" aria-label="Эмодзи"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
