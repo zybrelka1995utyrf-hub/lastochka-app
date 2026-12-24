@@ -104,7 +104,7 @@ header.top{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-a
 .reacts{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;clear:both}
 .reacts button{background:var(--bg);color:var(--ink);border-radius:12px;padding:1px 8px;font-size:14px;border:1px solid var(--line)}
 .reacts button.mine{border-color:var(--acc);background:var(--accSoft)}
-.typing{align-self:flex-start;background:var(--them);border-radius:18px;padding:12px 16px;display:flex;gap:4px;margin-top:6px}
+.typing:not(form){align-self:flex-start;background:var(--them);border-radius:18px;padding:12px 16px;display:flex;gap:4px;margin-top:6px}
 .typing b{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1.2s infinite}
 .typing b:nth-child(2){animation-delay:.2s}.typing b:nth-child(3){animation-delay:.4s}
 @keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
@@ -468,6 +468,18 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
 .flm b{display:block;font-size:14px;word-break:break-all}.flm small{font-size:12px;opacity:.75}
 .msg.me .flm svg{background:#fff3}
 
+/* панель ввода как в Telegram: смайлик, поле, жесты и скрепка в одной «капсуле», справа круглая кнопка */
+form.compose{align-items:flex-end;gap:6px;padding-left:8px;padding-right:8px}
+form.compose .pill{flex:1;min-width:0;display:flex;align-items:flex-end;background:var(--paper);border:1px solid var(--line);border-radius:24px;min-height:48px;padding:1px 2px}
+form.compose .pill:focus-within{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+form.compose .pill textarea{flex:1;min-width:0;border:0;background:transparent;border-radius:0;padding:12px 4px;min-height:44px;outline:none;box-shadow:none}
+form.compose .pill textarea:focus{outline:none;border:0;box-shadow:none}
+form.compose .pill .ico{width:42px;min-width:42px;height:44px;color:var(--mute)}
+form.compose .pill #emoBtn.act,form.compose .pill #gestBtn.act{color:var(--acc)}
+form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
+.attmenu{left:auto;right:58px}
+@media (max-width:420px){form.compose{gap:4px;padding-left:6px;padding-right:6px}form.compose .pill .ico{width:38px;min-width:38px}form.compose .pill textarea{padding:12px 2px}}
+
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -591,10 +603,12 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
         <button type="button" data-att="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Фото и видео</button>
         <button type="button" data-att="fileAny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Файл</button>
       </div>
-        <label class="ico ghost attach" id="attBtn" title="Отправить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg><input type="file" id="file" accept="image/*,video/*" multiple aria-label="Отправить фото или видео"></label>
+        <div class="pill">
         <button type="button" class="ico ghost" id="emoBtn" title="Эмодзи" aria-label="Эмодзи"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
-        <button type="button" class="ico ghost" id="gestBtn" title="Жесты → текст" aria-label="Распознавание жестов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-2.7L2.5 14a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg></button>
         <textarea id="txt" rows="1" spellcheck="true" autocorrect="on" autocapitalize="sentences" autocomplete="on" placeholder="Сообщение" aria-label="Сообщение" maxlength="4000"></textarea>
+        <button type="button" class="ico ghost" id="gestBtn" title="Жесты → текст" aria-label="Распознавание жестов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-2.7L2.5 14a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg></button>
+        <label class="ico ghost attach" id="attBtn" title="Отправить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg><input type="file" id="file" accept="image/*,video/*" multiple aria-label="Отправить фото или видео"></label>
+        </div>
         <button class="ico send" id="sendBtn" type="submit" aria-label="Отправить" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button>
         <div class="holdbar" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="holdT">0:00</span><span class="holdhint" id="holdHint">‹ Влево — отмена</span></div>
         <span class="lockhint" id="lockHint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 14 6-6 6 6"/></svg></span>
