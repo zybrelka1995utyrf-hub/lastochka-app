@@ -231,7 +231,7 @@ dialog::backdrop{background:#000a}
 /* group feed avatars, forwards */
 .msg.gm{margin-left:42px}
 .msg .gav{position:absolute;left:-42px;bottom:0;cursor:pointer}
-.msg .from{cursor:pointer}
+.msg .from{cursor:default}
 .msg .fw{font-size:14px;opacity:.85;margin-bottom:3px;display:flex;align-items:center;gap:4px}
 .msg .fw svg{width:15px;height:15px}.msg .fw b{font-weight:600}
 .msg.swr{box-shadow:4px 0 0 0 var(--acc)}
@@ -414,6 +414,7 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
 #dInfo .dlg{overflow-y:auto;overscroll-behavior:contain}
 #dInfo .plist{flex:none;overflow:visible;min-height:0}
 .gav .av i{border-color:var(--bg)}
+.msg .gav{width:34px;height:34px;line-height:0}
 
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
