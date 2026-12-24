@@ -178,7 +178,7 @@ dialog::backdrop{background:#000a}
 #menu .em .more{font-size:18px;color:var(--mute);border:1px dashed var(--line)}
 
 .attach{position:relative;overflow:hidden;cursor:pointer}
-.attach input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;margin:0;padding:0}
+.attach input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;pointer-events:none;font-size:16px;margin:0;padding:0}
 .attach:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
 :is(#menu,#cmenu){position:fixed;z-index:40;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 10px 40px #0005;padding:6px;width:240px;border:1px solid var(--line)}
 #menu .em{display:flex;justify-content:space-between;padding:4px 4px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
@@ -445,6 +445,29 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
 .pkx svg{width:24px;height:24px}
 .pkview .lbhint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center;color:#fffa;font-size:13px;pointer-events:none}
 
+/* скрепка: меню, видео и файлы */
+.attmenu{position:absolute;left:8px;bottom:calc(100% + 6px);z-index:6;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #0003;padding:6px;display:flex;flex-direction:column;min-width:200px}
+.attmenu button{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;font-size:16px;text-align:left}
+.attmenu button:hover{background:var(--them)}.attmenu svg{width:22px;height:22px;color:var(--acc)}
+.pkit video{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.pkplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#0008;color:#fff;display:grid;place-items:center;cursor:zoom-in}
+.pkplay svg{width:20px;height:20px;margin-left:2px}
+.pkdur{position:absolute;left:6px;bottom:6px;background:#0009;color:#fff;font-size:12px;border-radius:6px;padding:1px 6px;pointer-events:none}
+.pkfile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center;cursor:pointer}
+.pkfile svg{width:32px;height:32px;color:var(--acc)}.pkfile b{font-size:12px;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pkfile small{font-size:11px;color:var(--mute)}
+.pkfile:not(.on){opacity:.55}
+.pkview video{max-width:100%;max-height:100%}
+#lightbox video{width:100%;height:100%;object-fit:contain;background:#000}
+.vdm{position:relative;display:block;width:min(280px,62vw);max-height:420px;border-radius:12px;overflow:hidden;background:#000;margin:-2px -4px 4px;padding:0}
+.vdm img{width:100%;height:100%;object-fit:cover;display:block}
+.vdplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#0008;color:#fff;display:grid;place-items:center}
+.vdplay svg{width:26px;height:26px;margin-left:3px}
+.vdl{position:absolute;left:8px;top:8px;background:#0009;color:#fff;font-size:12px;border-radius:6px;padding:1px 6px}
+.flm{display:flex;gap:10px;align-items:center;padding:6px 4px;text-align:left;max-width:280px;color:inherit}
+.flm svg{flex:none;width:40px;height:40px;padding:8px;border-radius:50%;background:var(--acc);color:#fff}
+.flm b{display:block;font-size:14px;word-break:break-all}.flm small{font-size:12px;opacity:.75}
+.msg.me .flm svg{background:#fff3}
+
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -562,8 +585,13 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
       </div>
       <div class="blkbar" id="blkBar" hidden><span>Вы заблокировали этого человека</span><button type="button" class="btn sec" id="blkUn">Разблокировать</button></div>
       <div class="mnbox" id="mnBox" hidden></div>
+      <input type="file" id="fileAny" multiple hidden>
       <form class="compose" id="form">
-        <label class="ico ghost attach" id="attBtn" title="Отправить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg><input type="file" id="file" accept="image/*" multiple aria-label="Отправить фото или GIF"></label>
+      <div class="attmenu" id="attMenu" hidden>
+        <button type="button" data-att="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Фото и видео</button>
+        <button type="button" data-att="fileAny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Файл</button>
+      </div>
+        <label class="ico ghost attach" id="attBtn" title="Отправить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg><input type="file" id="file" accept="image/*,video/*" multiple aria-label="Отправить фото или видео"></label>
         <button type="button" class="ico ghost" id="emoBtn" title="Эмодзи" aria-label="Эмодзи"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
         <button type="button" class="ico ghost" id="gestBtn" title="Жесты → текст" aria-label="Распознавание жестов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-2.7L2.5 14a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg></button>
         <textarea id="txt" rows="1" spellcheck="true" autocorrect="on" autocapitalize="sentences" autocomplete="on" placeholder="Сообщение" aria-label="Сообщение" maxlength="4000"></textarea>
@@ -662,12 +690,12 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
 <dialog id="dPick"><div class="dlg pick">
   <div class="dhead"><h3 id="pkH">Выбрано: 0</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="pkgrid" id="pkGrid"></div>
-  <button type="button" class="btn sec" id="pkMore">＋ Добавить ещё фото</button>
+  <button type="button" class="btn sec" id="pkMore">＋ Добавить ещё</button>
   <input type="text" id="pkCap" placeholder="Подпись (необязательно)" maxlength="1000" autocomplete="off" spellcheck="true">
   <button type="button" class="btn pri" id="pkSend">Отправить</button>
-  <div class="pkview" id="pkView" hidden><img id="pkImg" alt="Предпросмотр"><button type="button" class="pkchk big" id="pkVChk" aria-label="Выбрать"></button><button type="button" class="pkx" id="pkVX" aria-label="Закрыть предпросмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="lbhint">Нажмите на фото или смахните вниз, чтобы вернуться</div></div>
+  <div class="pkview" id="pkView" hidden><img id="pkImg" alt="Предпросмотр"><video id="pkVid" controls playsinline hidden></video><button type="button" class="pkchk big" id="pkVChk" aria-label="Выбрать"></button><button type="button" class="pkx" id="pkVX" aria-label="Закрыть предпросмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="lbhint">Нажмите на фото или смахните вниз, чтобы вернуться</div></div>
 </div></dialog>
-<dialog id="lightbox"><img id="lbImg" alt="Фото"><div class="lbhint">Нажмите или смахните вниз, чтобы закрыть</div><button class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="lightbox"><img id="lbImg" alt="Фото"><video id="lbVid" controls playsinline hidden></video><div class="lbhint">Нажмите или смахните вниз, чтобы закрыть</div><button class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
 
 <dialog id="dAv"><div class="dlg">
   <div class="dhead"><h3 id="avH">Фото профиля</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -715,6 +743,6 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=fbb1259ca7"></script>
+<script src="app.js?v=2681f42a3d"></script>
 </body>
 </html>
