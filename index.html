@@ -407,6 +407,9 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
 .blkbar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px;border-top:1px solid var(--line);background:var(--bg);color:var(--mute)}
 .phfind{display:flex;gap:8px;margin:8px 0}.phfind input{flex:1;min-width:0}
 
+.crow2{cursor:default}.crow2:hover{background:none}.btn.sm{min-height:34px;padding:0 12px;font-size:14px;flex:none}
+.invbtns{display:flex;flex-direction:column;gap:8px}.invbtns a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -547,6 +550,17 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
 <div class="cmdim" id="cmenuDim" hidden></div><div id="cmenu" hidden role="menu"></div>
 <div id="toast" hidden role="status"></div>
 
+<dialog id="invPick"><div class="dlg">
+  <div class="dhead"><h3>Пригласить</h3><button class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p style="margin:0 0 12px"><b id="invName"></b> получит ссылку на «Ласточку». После регистрации у вас сразу откроется общий чат.</p>
+  <div class="invbtns">
+    <a class="btn pri wide" id="invSms" href="#">💬 Отправить SMS</a>
+    <a class="btn sec wide" id="invWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn sec wide" id="invTg" href="#" target="_blank" rel="noopener">Telegram</a>
+    <button type="button" class="btn sec wide" id="invOther">Другое приложение…</button>
+    <button type="button" class="btn sec wide" id="invCopy">Скопировать приглашение</button>
+  </div>
+</div></dialog>
 <dialog id="dNew"><div class="dlg">
   <div class="dhead"><h3 id="newH">Новый чат</h3><button class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div id="newModes" class="btns" style="justify-content:flex-start">
