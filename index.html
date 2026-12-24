@@ -553,6 +553,15 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 .updico{width:64px;height:64px;border-radius:16px}
 .updbar.inl{position:static;transform:none;justify-content:space-between;white-space:normal;box-shadow:none;margin:0 0 2px;flex:none}
 
+/* поиск в переписке со стрелками */
+.fsearch{display:flex;align-items:center;gap:2px}
+.fsearch input{flex:1;min-width:0}
+.fsn{font-size:13px;color:var(--mute);white-space:nowrap;padding:0 6px;font-variant-numeric:tabular-nums}
+.fsearch .ico{width:40px;min-width:40px;height:40px}.fsearch .ico:disabled{opacity:.3}
+.msg.fcur{box-shadow:0 0 0 3px #ffb300,0 0 0 7px #ffb30055;animation:fcur .9s ease}
+.msg.fcur mark.hi{background:#ffb300;color:#000;outline:2px solid #fff;border-radius:3px}
+@keyframes fcur{0%{transform:scale(1)}30%{transform:scale(1.04)}100%{transform:scale(1)}}
+
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -653,7 +662,7 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
         <button type="button" class="ico ghost" id="selDel" title="Удалить" aria-label="Удалить выбранные"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
       </div>
       <button class="pinbar" id="pinBar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg><span class="mid"><b>Закреплённое сообщение</b><span id="pinTxt"></span></span></button>
-      <div class="fsearch" id="fsWrap" hidden><input id="fq" type="search" placeholder="Найти в загруженной переписке" aria-label="Найти в переписке" autocomplete="off"></div>
+      <div class="fsearch" id="fsWrap" hidden><input id="fq" type="search" placeholder="Найти в переписке" aria-label="Найти в переписке" autocomplete="off" enterkeyhint="search"><span class="fsn" id="fsN" aria-live="polite"></span><button type="button" class="ico ghost" id="fsUp" aria-label="Предыдущее (выше)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" class="ico ghost" id="fsDn" aria-label="Следующее (ниже)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="ico ghost" id="fsX" aria-label="Закрыть поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div id="feed" aria-live="polite"></div>
       <button class="ico down" id="downBtn" hidden aria-label="К последним сообщениям"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="bar" id="ctxBar" hidden><svg id="ctxIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg><div><b id="ctxH"></b><span id="ctxT"></span></div><button class="ico ghost" id="ctxX" aria-label="Отменить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -857,6 +866,6 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=0d14884484"></script>
+<script src="app.js?v=74cfabe411"></script>
 </body>
 </html>
