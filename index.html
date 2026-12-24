@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Ласточка</title>
+<meta name="description" content="Ласточка — мессенджер для общения с друзьями: личные чаты, группы, фото, реакции.">
+<meta name="theme-color" content="#17181f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ласточка">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--side:#17181f;--side2:#23252e;--side3:#2d303b;--sideInk:#f3f3f6;--sideMute:#9a9caa;
+--bg:light-dark(#ffffff,#101116);--ink:light-dark(#17181f,#ececf1);--mute:light-dark(#6b6d7a,#9a9caa);
+--line:light-dark(#ececf0,#262832);--them:light-dark(#f0f0f4,#23242c);
+--acc:#ff5a36;--accSoft:light-dark(#ffe9e3,#3a2019);--paper:light-dark(#faf7f4,#15161b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Onest,system-ui,sans-serif;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+svg{flex:none}
+.app{display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);height:100%;height:var(--appH,100dvh);overflow:hidden}
+.app{grid-template-rows:minmax(0,1fr)}
+.app>aside,.app>main,#feed{min-height:0}
+aside{background:var(--side);color:var(--sideInk);display:flex;flex-direction:column;height:100%;padding-left:env(safe-area-inset-left,0px);position:relative}
+.brand{display:flex;align-items:center;gap:8px;padding:calc(14px + env(safe-area-inset-top,0px)) 12px 8px 16px}
+.brand h1{font-size:24px;font-weight:800;margin:0;line-height:1.05;flex:1}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ico svg{width:22px;height:22px}
+.logo{background:var(--acc);color:#fff;width:40px;height:40px}
+aside .ico:not(.logo):hover{background:var(--side2)}
+claude-share{--claude-color:var(--sideInk);--claude-background:var(--side2);--claude-font-family:Onest,system-ui,sans-serif}
+.search{margin:4px 12px 8px 16px;position:relative;display:block}
+.search input{width:100%;height:44px;border-radius:12px;border:0;background:var(--side2);color:var(--sideInk);padding:0 14px 0 40px;font-size:16px}
+.search input::placeholder{color:var(--sideMute)}
+.search svg{position:absolute;left:12px;top:12px;width:20px;height:20px;color:var(--sideMute)}
+#list{flex:1;overflow-y:auto;padding:2px 8px 12px}
+.sec{font-size:13px;color:var(--sideMute);padding:12px 10px 4px}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:14px;color:inherit}
+.row:hover{background:var(--side2)}
+.row.on{background:var(--acc)}
+.row.on .sub,.row.on .tm{color:#ffe6df}
+.av{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;position:relative;font-size:17px;background:#777}
+.av.sm{width:40px;height:40px;font-size:15px}
+.av.lg{width:88px;height:88px;font-size:30px}
+.av svg{width:24px;height:24px}
+.av i{position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#3ddc84;border:2px solid var(--side)}
+.mid{flex:1}
+.nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--sideMute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub.typ{color:var(--acc)}.row.on .sub.typ{color:#fff}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.tm{font-size:13px;color:var(--sideMute);display:flex;gap:4px;align-items:center}
+.tm svg{width:14px;height:14px}
+.badge{background:var(--acc);color:#fff;font-size:13px;font-weight:600;border-radius:10px;padding:0 7px;min-width:20px;text-align:center;line-height:20px}
+.row.on .badge{background:#fff;color:var(--acc)}
+.emptyL{color:var(--sideMute);padding:28px 16px;text-align:center}
+.emptyL b{display:block;color:var(--sideInk);font-size:18px;margin-bottom:6px}
+.fab{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px #0006}
+.fab svg{width:26px;height:26px}
+main{display:flex;flex-direction:column;height:100%;background:var(--paper);position:relative}
+header.top{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
+.who{flex:1;display:flex;gap:10px;align-items:center;text-align:left;padding:4px;border-radius:12px}
+.who:hover{background:var(--them)}
+.st{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.typ,.st.on{color:var(--acc)}
+.ghost{color:var(--mute)}
+.ghost:hover{background:var(--them)}
+.back{display:none}
+.pinbar{display:flex;gap:10px;align-items:center;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);text-align:left;width:100%;font-size:14px}
+.pinbar b{color:var(--acc);display:block;font-weight:600}
+.pinbar span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinbar svg{color:var(--acc);width:20px;height:20px}
+.fsearch{padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.fsearch input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);padding:0 12px;font-size:16px}
+#feed{flex:1;overflow-y:auto;padding:12px max(12px,3vw) 16px;display:flex;flex-direction:column;gap:3px}
+.day{align-self:center;font-size:13px;color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 12px;margin:12px 0 8px}
+.msg{max-width:min(80%,540px);padding:7px 11px 5px;border-radius:18px;background:var(--them);align-self:flex-start;overflow-wrap:anywhere;border-bottom-left-radius:6px;cursor:pointer;position:relative;transition:box-shadow .3s}
+.msg.me{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
+.msg.gap{margin-top:8px}
+.msg.flash{box-shadow:0 0 0 3px var(--ink)}
+.msg .tx{white-space:pre-wrap}
+.msg .tx a{color:inherit;text-decoration:underline}
+.msg.del .tx{font-style:italic;opacity:.7}
+.msg .from{font-size:14px;font-weight:600;margin-bottom:2px}
+.msg .meta{float:right;font-size:12px;margin:7px 0 0 10px;opacity:.75;display:flex;gap:3px;align-items:center;line-height:1}
+.msg .meta svg{width:17px;height:12px}
+.msg .q{border-left:3px solid currentColor;padding:2px 8px;margin:2px 0 4px;border-radius:4px;background:#0000000f;font-size:14px}
+.msg.me .q{background:#ffffff26}
+.msg .q b{display:block;font-weight:600}
+.msg .q span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.msg .ph{display:block;border-radius:12px;margin:2px -5px 4px;max-width:calc(100% + 10px);max-height:360px;min-width:120px;min-height:80px;background:#0002;object-fit:cover}
+.reacts{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;clear:both}
+.reacts button{background:var(--bg);color:var(--ink);border-radius:12px;padding:1px 8px;font-size:14px;border:1px solid var(--line)}
+.reacts button.mine{border-color:var(--acc);background:var(--accSoft)}
+.typing{align-self:flex-start;background:var(--them);border-radius:18px;padding:12px 16px;display:flex;gap:4px;margin-top:6px}
+.typing b{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1.2s infinite}
+.typing b:nth-child(2){animation-delay:.2s}.typing b:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.typing b{animation:none}.msg{transition:none}}
+.feedEmpty{margin:auto;text-align:center;color:var(--mute);padding:24px}
+.feedEmpty b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+.down{position:absolute;right:16px;bottom:84px;background:var(--bg);color:var(--ink);box-shadow:0 2px 10px #0003}
+.bar{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--bg);border-top:1px solid var(--line);font-size:14px}
+.bar svg{color:var(--acc);width:20px;height:20px}
+.bar div{flex:1}
+.bar b{color:var(--acc);display:block;font-weight:600}
+.bar span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+form.compose{display:flex;gap:6px;align-items:flex-end;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+form.compose textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--paper);border-radius:22px;padding:10px 16px;font-size:16px;max-height:160px;min-height:44px;line-height:1.4}
+.send{background:var(--acc);color:#fff}
+.send:disabled{opacity:.4;cursor:default}
+.ro{padding:14px;text-align:center;color:var(--mute);background:var(--bg);border-top:1px solid var(--line);font-size:15px}
+.welcome{flex:1;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
+.welcome h2{color:var(--ink);font-size:clamp(28px,4vw,44px);line-height:1.05;margin:16px 0 8px;font-weight:800}
+.welcome svg{width:min(260px,60vw);height:auto}
+#screen{position:fixed;inset:0;background:var(--side);color:var(--sideInk);display:grid;place-items:center;padding:24px;z-index:50;overflow:auto}
+#screen .box{width:min(420px,100%);text-align:center}
+#screen h2{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:16px 0 10px;font-weight:800}
+#screen p{color:var(--sideMute);margin:0 0 18px}
+#screen input{width:100%;height:50px;border-radius:14px;border:0;background:var(--side2);color:var(--sideInk);padding:0 16px;font-size:17px;margin-bottom:12px}
+#screen .bigbird{width:min(220px,55vw);height:auto}
+.colors{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0 18px}
+.colors button{width:36px;height:36px;border-radius:50%;border:3px solid transparent}
+.colors button.on{border-color:var(--sideInk)}
+dialog .colors button.on{border-color:var(--ink)}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;font-weight:600}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sec{background:var(--them);color:var(--ink);font-size:15px}
+.btn.wide{width:100%}
+.btn.danger{color:#e5484d;background:var(--them)}
+.spin{width:36px;height:36px;border-radius:50%;border:4px solid var(--side3);border-top-color:var(--acc);animation:sp 1s linear infinite;margin:20px auto}
+@keyframes sp{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+dialog{border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 40px)}
+dialog::backdrop{background:#000a}
+.dlg{padding:20px;display:flex;flex-direction:column;gap:12px;max-height:calc(100dvh - 40px)}
+.dlg h3{margin:0;font-size:22px;flex:1}
+.dhead{display:flex;align-items:center;gap:8px}
+.dlg input[type=text],.dlg textarea{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:10px 14px;font-size:16px;resize:vertical}
+.dlg label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+.plist{overflow-y:auto;display:flex;flex-direction:column;gap:2px;min-height:60px;margin:0 -8px}
+.prow{display:flex;gap:12px;align-items:center;padding:8px;border-radius:12px;width:100%;text-align:left}
+.prow:hover{background:var(--them)}
+.prow .st{font-size:14px}
+.prow input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.prof{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.prof h4{margin:6px 0 0;font-size:24px}
+.muted{color:var(--mute);font-size:14px;margin:0}
+.btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--acc)}
+.invite{background:var(--accSoft);border-radius:14px;padding:14px 16px;font-size:15px}
+.invite b{display:block;font-size:16px;margin-bottom:4px}
+.invite ol{margin:0 0 10px;padding-left:20px}.invite li{margin:4px 0}
+.lnk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lnk span{flex:1 1 180px;font-size:13px;overflow-wrap:anywhere;color:var(--mute)}
+
+.emo{background:var(--bg);border-top:1px solid var(--line);padding:6px 8px 8px}
+.etabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;align-items:center}
+.etabs button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;color:var(--mute)}
+.etabs button.on{background:var(--accSoft);color:var(--ink);font-weight:600}
+.ehint{flex:none;font-size:13px;color:var(--acc);font-weight:600;padding:0 6px}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));max-height:min(240px,34dvh);overflow-y:auto}
+.egrid button{height:44px;font-size:26px;border-radius:10px;line-height:1}
+.egrid button:hover{background:var(--them)}
+#emoBtn.act{color:var(--acc)}
+#menu .em .more{font-size:18px;color:var(--mute);border:1px dashed var(--line)}
+
+.attach{position:relative;overflow:hidden;cursor:pointer}
+.attach input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;margin:0;padding:0}
+.attach:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+:is(#menu,#cmenu){position:fixed;z-index:40;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 10px 40px #0005;padding:6px;width:240px;border:1px solid var(--line)}
+#menu .em{display:flex;justify-content:space-between;padding:4px 4px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#menu .em button{font-size:22px;width:34px;height:40px;border-radius:10px}
+#menu .em button:hover,#menu .em button.on{background:var(--accSoft)}
+:is(#menu,#cmenu) .it{display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;border-radius:10px;text-align:left;min-height:44px}
+:is(#menu,#cmenu) .it:hover{background:var(--them)}
+:is(#menu,#cmenu) .it svg{width:20px;height:20px;color:var(--mute)}
+:is(#menu,#cmenu) .it.red{color:#e5484d}:is(#menu,#cmenu) .it.red svg{color:#e5484d}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;font-size:15px;max-width:calc(100vw - 32px);text-align:center}
+#lightbox{background:#000;width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0}
+#lightbox img{width:100%;height:100%;object-fit:contain}
+#lightbox button{position:absolute;top:12px;right:12px;background:#fff3;color:#fff}
+.hi{background:#ffe600;color:#17181f;border-radius:3px}
+@media(max-width:780px){
+.app{grid-template-columns:minmax(0,1fr)}
+.app main{display:none}
+.app.open aside{display:none}
+.app.open main{display:flex}
+.back{display:grid}
+}
+
+.shgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shgrid a{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+#shLink{font-size:15px}
+
+/* avatars */
+.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.av .ae{font-size:1.7em;line-height:1;font-weight:400}
+.av.xs{width:34px;height:34px;font-size:13px}
+.av.xl{width:120px;height:120px;font-size:44px}
+.av.xs i,.av.sm i{width:11px;height:11px}
+.avpick{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px auto 12px;color:inherit;font-size:15px;border-radius:16px;padding:4px 8px}
+.avpick>span:last-child{color:var(--acc);font-weight:600}
+.avbig{border-radius:50%}
+.anistrip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -4px 6px;scrollbar-width:thin}
+.anigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;max-height:min(230px,30dvh);overflow-y:auto;padding:4px}
+.anibtn{flex:none;width:52px;height:52px;border-radius:50%;font-size:29px;line-height:1;display:grid;place-items:center;border:3px solid transparent;justify-self:center}
+.anibtn.on{border-color:var(--ink)}
+#screen .anibtn.on{border-color:var(--sideInk)}
+.anibtn.more{background:var(--side2);color:var(--sideInk);font-size:22px}
+.avprev{display:grid;place-items:center}
+.upl{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.upl input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px;width:100%}
+.upl:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.cropbox{position:relative;width:min(100%,320px);aspect-ratio:1;margin:0 auto;border-radius:12px;overflow:hidden;touch-action:none;background:#000}
+.cropbox canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.cropbox::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,transparent 69.5%,#000b 70.5%)}
+#cropZ{width:100%;accent-color:var(--acc)}
+/* group feed avatars, forwards */
+.msg.gm{margin-left:42px}
+.msg .gav{position:absolute;left:-42px;bottom:0;cursor:pointer}
+.msg .from{cursor:pointer}
+.msg .fw{font-size:14px;opacity:.85;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.msg .fw svg{width:15px;height:15px}.msg .fw b{font-weight:600}
+.msg.swr{box-shadow:4px 0 0 0 var(--acc)}
+/* voice */
+.voice{display:flex;align-items:center;gap:10px;min-width:min(220px,60vw);padding:2px 0 0}
+.vplay{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none}
+.msg.me .vplay{background:#fff;color:var(--acc)}
+.vplay svg{width:18px;height:18px}.vplay .pa{display:none}.voice.play .pl{display:none}.voice.play .pa{display:block}
+.vbar{flex:1;height:4px;border-radius:2px;background:#0002;overflow:hidden;min-width:70px}.msg.me .vbar{background:#fff6}
+.vbar i{display:block;height:100%;background:currentColor;width:0}
+.vdur{font-size:13px;opacity:.8;font-variant-numeric:tabular-nums}
+.rec{display:flex;align-items:center;gap:10px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.rec .dot{width:12px;height:12px;border-radius:50%;background:#e5484d;animation:bl 1s infinite;flex:none}
+#recT{font-variant-numeric:tabular-nums;font-weight:600}
+.recHint{flex:1;font-size:14px;color:var(--mute)}
+/* mute, theme */
+.mutei{width:14px;height:14px;color:var(--sideMute);vertical-align:-2px;margin-left:5px}
+.badge.mut{background:var(--side3)}.row.on .badge.mut{background:#fff8}
+.tog select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);padding:0 10px;font-size:15px;color:var(--ink)}
+
+/* calls */
+#call{position:fixed;inset:0;z-index:70;background:radial-gradient(circle at 50% 30%,#2d303b,#101116 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(40px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
+#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:0;pointer-events:none;transition:opacity .3s}
+#call.rvid #rv{opacity:1}
+#lv{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top,0px));width:min(28vw,180px);aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#000;transform:scaleX(-1);box-shadow:0 4px 20px #0008;z-index:2}
+#lv.back{transform:none}#lv.off{opacity:.25}
+.cinfo{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6vh}
+.cinfo h2{margin:10px 0 0;font-size:clamp(26px,5vw,36px);font-weight:800}
+.cinfo p{margin:0;color:#c9cad3;font-size:17px;font-variant-numeric:tabular-nums}
+#call.rvid .cinfo{margin-top:0;align-self:flex-start;flex-direction:row;gap:12px;text-align:left;background:#0007;padding:8px 14px 8px 8px;border-radius:30px}
+#call.rvid .cinfo .av{width:44px;height:44px;font-size:17px}
+#call.rvid .cinfo h2{margin:0;font-size:18px}#call.rvid .cinfo p{font-size:14px}
+.cbtns{position:relative;z-index:1;display:flex;gap:clamp(14px,5vw,36px);justify-content:center;flex-wrap:wrap}
+.cbtns>span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:#e6e6ee;min-width:64px}
+.cb{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#ffffff26;color:#fff;backdrop-filter:blur(6px)}
+.cb svg{width:28px;height:28px}
+.cb.red{background:#e5484d}.cb.green{background:#2fbf71}
+.cb.off{background:#fff;color:#17181f}
+.callmsg{display:flex;align-items:center;gap:8px;color:inherit;padding:2px 0;font-weight:600;text-align:left}
+.callmsg svg{width:20px;height:20px}
+.callmsg.miss{color:#e5484d}.msg.me .callmsg.miss{color:#fff}
+/* gestures */
+.gest{position:relative;display:flex;gap:12px;padding:10px 12px;background:var(--bg);border-top:1px solid var(--line);align-items:flex-start;flex-wrap:wrap;max-height:46%;overflow:auto;flex:none}
+.gx{position:absolute;top:4px;right:4px;z-index:2;width:36px;height:36px}
+.gwrap{position:relative;width:min(240px,42vw);aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#000;flex:none}
+.gwrap video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.glabel{position:absolute;left:6px;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:10px;padding:4px 8px;font-size:15px;font-weight:600;text-align:center;opacity:0;transition:opacity .2s}
+.glabel.on{opacity:1}
+.gload{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;color:#fff;font-size:14px;background:#000c}
+.gside{flex:1 1 220px;display:flex;flex-direction:column;gap:8px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px}
+.gchip{display:inline-flex;align-items:center;gap:6px;background:var(--them);border-radius:16px;padding:5px 10px;font-size:14px;min-height:34px;transition:background .2s}
+.gchip span{font-size:18px}.gchip.hit{background:var(--acc);color:#fff}
+.gchip.ed{width:100%;padding:4px 8px}.gchip.ed input{flex:1;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--paper);padding:0 8px;font-size:15px}
+#gestBtn.act{color:var(--acc)}
+@media(max-width:780px){.gest{flex-wrap:nowrap;gap:10px;padding:8px 44px 8px 8px}
+ .gwrap{width:34vw;max-width:150px;aspect-ratio:3/4}
+ .gload{font-size:12px;padding:6px}.gload .btn{font-size:13px;padding:6px 10px;min-height:0}
+ #gHint{display:none}.gside{flex:1 1 auto;min-width:0;gap:6px}
+ .gchip{font-size:13px;padding:4px 8px;min-height:30px}.gchip span{font-size:16px}
+ .gest .btns .btn{font-size:13px;padding:6px 10px;min-height:0}#gClose{display:none}}
+
+.pushbar{margin:0 12px 8px 16px;background:var(--side2);border-radius:14px;padding:10px 6px 10px 12px;display:flex;align-items:center;gap:8px;font-size:14px}
+.pushbar span{flex:1}.pushbar .btn{min-height:36px;padding:0 12px;font-size:14px}.pushbar .ico{width:36px;height:36px}.pushbar .ico svg{width:18px;height:18px}
+
+/* selection */
+.selbar{display:flex;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
+.selbar b{flex:1;font-size:18px;padding-left:4px}
+#feed.selecting .msg{cursor:default;user-select:none;-webkit-user-select:none}
+.msg.sel{filter:brightness(.82) saturate(1.15)}
+.msg.sel::after{content:'✓';position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg)}
+.msg.me.sel::after{right:auto;left:-8px;background:var(--ink);color:var(--bg)}
+
+/* round video messages */
+.msg.nob{background:transparent!important;padding:0;color:var(--ink)}
+.msg.nob .meta{float:none;position:absolute;right:6px;bottom:6px;margin:0;background:#0009;color:#fff;opacity:1;padding:3px 7px;border-radius:10px}
+.msg.nob .tx:empty{display:none}
+.vmsg{position:relative;width:min(220px,58vw);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#0003;transition:width .2s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vmsg.big{width:min(300px,78vw)}
+.vmsg video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.vmsg .vring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.vmsg .vring circle{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:301.6;stroke-dashoffset:301.6;opacity:0}
+.vmsg.snd .vring circle{opacity:.95}
+.vmsg .vmdur{position:absolute;left:10px;bottom:8px;background:#0009;color:#fff;font-size:12px;padding:3px 7px;border-radius:10px;display:flex;gap:4px}
+.vmsg .vmsnd{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#0009;color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.vmsg .vmsnd svg{width:15px;height:15px}.vmsg.snd .vmsnd{display:none}
+.vmsg.err::after{content:'Видео недоступно';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px}
+.msg.vmm .meta{right:auto;left:calc(50% - 30px);bottom:-2px}
+/* gifs */
+.gifm{position:relative;width:min(260px,62vw);max-height:340px;border-radius:14px;overflow:hidden;background:#0002;margin:2px -5px 4px}
+.msg.nob .gifm{margin:0}
+.gifm video,.gifm img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.gifb{position:absolute;left:8px;top:8px;background:#0009;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px}
+.gifbox{display:flex;flex-direction:column;gap:6px}
+.gifbox input{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:8px 14px;font-size:16px;color:var(--ink)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px;max-height:min(260px,36dvh);overflow-y:auto;align-content:start}
+.gt{position:relative;border-radius:10px;overflow:hidden;background:var(--them);min-height:70px;padding:0;cursor:pointer}
+.gt video,.gt img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.gt .gx{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#000a;color:#fff;font-size:12px;display:grid;place-items:center}
+.gadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);border:2px dashed var(--line);background:transparent;aspect-ratio:1}
+.gadd b{font-size:28px;line-height:1}.gadd span{font-size:13px}
+.gsep{grid-column:1/-1;font-size:13px;color:var(--mute);padding:4px 2px 0}
+.gnote{grid-column:1/-1;font-size:14px;color:var(--mute);padding:6px 4px;text-align:center}
+.gpow{font-size:11px;color:var(--mute);text-align:right}
+/* hold-to-record */
+#micBtn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative;z-index:2}
+form.compose{position:relative}
+.holdbar,.lockhint{display:none}
+form.compose.holding>*:not(#micBtn):not(.holdbar):not(.lockhint){display:none}
+form.compose.holding .holdbar{display:flex;flex:1;align-items:center;gap:10px;min-height:44px;padding-left:10px;font-variant-numeric:tabular-nums}
+.holdbar .dot{width:12px;height:12px;border-radius:50%;background:#e5484d;animation:bl 1s infinite;flex:none}
+.holdhint{margin-left:auto;margin-right:8px;color:var(--mute);font-size:14px;white-space:nowrap}
+form.compose.holding #micBtn{transform:scale(1.35);box-shadow:0 0 0 8px var(--accSoft)}
+form.compose.holding .lockhint{display:flex;flex-direction:column;align-items:center;position:absolute;right:12px;bottom:76px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:8px 6px;color:var(--mute);transition:transform .15s}
+.lockhint svg{width:20px;height:20px}.lockhint.near{transform:translateY(-10px);color:var(--acc)}
+.vmrec{position:fixed;inset:0;z-index:40;background:#000b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none}
+.vmrec .vmbot{pointer-events:auto}
+.vmc{position:relative;width:min(300px,78vw);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000}
+.vmc video{width:100%;height:100%;object-fit:cover}.vmc video.mir{transform:scaleX(-1)}
+.vmc svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.vmc circle{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-dasharray:301.6;stroke-dashoffset:301.6}
+.vmbot{display:flex;align-items:center;gap:10px;color:#fff;font-size:18px;font-variant-numeric:tabular-nums}
+.vmbot .dot{width:12px;height:12px;border-radius:50%;background:#e5484d;animation:bl 1s infinite}
+.vmbot .ico{color:#fff;background:#fff2;margin-left:12px}
+#recBar{position:relative;z-index:41}
+
+/* tester fixes */
+.menudim{position:fixed;inset:0;background:#0004;z-index:29}
+#list{padding-bottom:90px}
+form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){form.compose{gap:2px;padding-left:4px;padding-right:4px}form.compose .ico{width:40px;min-width:40px}
+ form.compose.typing #gestBtn{display:none}form.compose textarea{padding:10px 12px}}
+@media (max-height:430px){header.top{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:4px}header.top .av{transform:scale(.85)}
+ form.compose{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}.egrid,.ggrid{max-height:30dvh}}
+
+.msg,.row,button{-webkit-tap-highlight-color:transparent}
+.unsep{align-self:stretch;text-align:center;font-size:13px;color:var(--mute);background:var(--accSoft);padding:5px;margin:8px -12px}
+.sub .drf{color:#e5484d;font-weight:600}
+
+/* premium */
+.pbadge{margin-left:4px;font-size:.9em;display:inline-block;vertical-align:baseline}
+.row.on .pbadge{filter:none}
+.av.fr-gold{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #e8b100}
+.av.fr-fire{box-shadow:0 0 0 2px var(--paper),0 0 0 3px #ffb02e,0 0 0 5px #ff3d2e}
+.av.fr-ocean{box-shadow:0 0 0 2px var(--paper),0 0 0 3px #38d9f5,0 0 0 5px #2f6bf6}
+.av.fr-love{box-shadow:0 0 0 2px var(--paper),0 0 0 3px #ff8fc8,0 0 0 5px #e5256d}
+.av.fr-rainbow{box-shadow:0 0 0 2px var(--paper),0 0 0 3px #ff4d4d,0 0 0 4px #ffb02e,0 0 0 5px #3ccf5b,0 0 0 6px #2f7cf6,0 0 0 7px #9b5cff}
+.anibtn.pani{position:relative}.anibtn.pani::after{content:'⭐';position:absolute;right:-2px;top:-4px;font-size:12px}
+#dPrem .dlg{max-height:86dvh;overflow:auto}
+#dPrem h4{margin:14px 0 6px}
+.pstat{padding:10px 12px;border-radius:12px;background:var(--them);font-weight:600;margin-bottom:6px}
+.pstat.on{background:linear-gradient(135deg,#ffe08a,#ffb347);color:#3b2600}
+.pcode{display:flex;gap:8px;margin:8px 0}.pcode input{flex:1;min-width:0;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--paper);padding:0 10px;font-size:15px;text-transform:uppercase}
+.pgrid{display:flex;flex-wrap:wrap;gap:8px}
+.pst{width:44px;height:44px;border-radius:12px;background:var(--them);font-size:22px;border:2px solid transparent}
+.pst.on,.pfr.on,.pacc.on{border-color:var(--acc)}
+.pfr,.pacc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border-radius:12px;background:var(--them);border:2px solid transparent;min-width:76px;font-size:13px}
+.pacc i{width:28px;height:28px;border-radius:50%;display:block}
+.pbtns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pbtns .btn{min-height:36px;padding:6px 12px;font-size:14px;border:1px solid var(--line)}
+.pbtns .btn.sec{background:var(--paper);color:var(--ink,inherit)}.padm .pbtns .btn.danger{background:var(--paper)}
+.padm{margin-top:12px;padding:12px;border-radius:12px;background:var(--them)}
+.padm p{margin:4px 0}
+.clist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:var(--them)}
+.crow code{font-size:15px;font-weight:700;letter-spacing:.5px}.crow .muted{flex:1;min-width:60px;font-size:13px}.crow .btn.sec{background:var(--paper);border:1px solid var(--line)}.crow.used code{text-decoration:line-through;opacity:.6}
+.crow .btn{min-height:32px;padding:4px 10px;font-size:13px}
+
+/* chat menu, block, contacts */
+.cmdim{position:fixed;inset:0;z-index:39;background:#0002}
+#cmenu .chd{padding:8px 12px 6px;font-weight:700;border-bottom:1px solid var(--line);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .row{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.blkm{font-size:11px;font-weight:600;color:#e5484d;margin-left:6px;vertical-align:middle}
+.blkbar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px;border-top:1px solid var(--line);background:var(--bg);color:var(--mute)}
+.phfind{display:flex;gap:8px;margin:8px 0}.phfind input{flex:1;min-width:0}
+
+.tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
+.tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
+.tabs button.on{background:var(--acc);color:#fff}
+.aerr{background:#ff5a3626;color:#ffd5ca;border-radius:12px;padding:10px 12px;margin:0 0 12px!important;font-size:15px}
+.gbtn{background:#fff;color:#1f1f1f;display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px}
+.alink{color:var(--sideMute);text-decoration:underline;margin-top:14px;min-height:44px;padding:0 8px}
+#sAuth input:not([hidden]),#sProfile input{display:block}
+.net{font-size:13px;background:#e5484d;color:#fff;border-radius:10px;padding:2px 8px}
+.invite{background:var(--accSoft);border-radius:14px;padding:14px 16px;font-size:15px}
+.invite b{display:block;font-size:16px;margin-bottom:4px}
+.lnk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lnk span{flex:1 1 180px;font-size:13px;overflow-wrap:anywhere;color:var(--mute)}
+.sec2{font-size:13px;color:var(--mute);padding:4px 8px}
+#meAv .av{border:2px solid var(--side2)}
+#list .spin{margin:30px auto}
+</style>
+</head>
+<body>
+<div id="screen">
+  <div class="box" id="sLoad">
+    <svg class="bigbird" viewBox="0 0 260 160" aria-hidden="true"><path d="M40 60c30 6 52 20 70 42 8-30 34-58 110-70-26 16-44 40-52 70 22-8 42-2 54 8-26 0-50 8-66 24-18 18-44 24-78 16 16-8 26-18 26-32-16-24-36-44-64-58z" fill="#f3f3f6"/><path d="M110 102c6 10 14 14 26 12-8 8-20 10-30 6z" fill="#ff5a36"/></svg>
+    <h2>Ласточка</h2>
+    <div class="spin" aria-hidden="true"></div>
+    <p id="sLoadTxt">Загружаемся…</p>
+  </div>
+
+  <form class="box" id="sAuth" hidden novalidate>
+    <svg class="bigbird" viewBox="0 0 260 160" aria-hidden="true"><path d="M40 60c30 6 52 20 70 42 8-30 34-58 110-70-26 16-44 40-52 70 22-8 42-2 54 8-26 0-50 8-66 24-18 18-44 24-78 16 16-8 26-18 26-32-16-24-36-44-64-58z" fill="#f3f3f6"/><path d="M110 102c6 10 14 14 26 12-8 8-20 10-30 6z" fill="#ff5a36"/></svg>
+    <h2>Ласточка</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabIn" class="on" aria-selected="true">Вход</button>
+      <button type="button" role="tab" id="tabUp" aria-selected="false">Регистрация</button>
+    </div>
+    <input id="aName" type="text" placeholder="Ваше имя" maxlength="40" autocomplete="name" hidden>
+    <input id="aMail" type="email" placeholder="Электронная почта" autocomplete="email" inputmode="email">
+    <input id="aPass" type="password" placeholder="Пароль (не короче 6 символов)" autocomplete="current-password">
+    <p class="aerr" id="aErr" role="alert" hidden></p>
+    <button class="btn pri wide" id="aGo">Войти</button>
+    <button type="button" class="btn wide gbtn" id="aGoogle"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Войти через Google</button>
+    <button type="button" class="alink" id="aForgot">Забыли пароль?</button>
+  </form>
+
+  <form class="box" id="sProfile" hidden>
+    <svg class="bigbird" viewBox="0 0 260 160" aria-hidden="true"><path d="M40 60c30 6 52 20 70 42 8-30 34-58 110-70-26 16-44 40-52 70 22-8 42-2 54 8-26 0-50 8-66 24-18 18-44 24-78 16 16-8 26-18 26-32-16-24-36-44-64-58z" fill="#f3f3f6"/><path d="M110 102c6 10 14 14 26 12-8 8-20 10-30 6z" fill="#ff5a36"/></svg>
+    <h2>Добро пожаловать</h2>
+    <p>Как вас будут видеть собеседники?</p>
+    <input id="pName" type="text" placeholder="Ваше имя" maxlength="40" autocomplete="name" required>
+    <button type="button" class="avpick" id="pAv" aria-label="Выбрать фото профиля"><span id="pAvBox"></span><span>Выбрать фото или зверька</span></button>
+    <div class="anistrip" id="pAni" aria-label="Зверьки для аватарки"></div>
+    <button class="btn pri wide">Начать общение</button>
+    <button type="button" class="alink" id="pOut">Выйти из аккаунта</button>
+  </form>
+
+  <div class="box" id="sMsg" hidden>
+    <svg class="bigbird" viewBox="0 0 260 160" aria-hidden="true"><path d="M40 60c30 6 52 20 70 42 8-30 34-58 110-70-26 16-44 40-52 70 22-8 42-2 54 8-26 0-50 8-66 24-18 18-44 24-78 16 16-8 26-18 26-32-16-24-36-44-64-58z" fill="#f3f3f6"/><path d="M110 102c6 10 14 14 26 12-8 8-20 10-30 6z" fill="#ff5a36"/></svg>
+    <h2 id="sMsgH">Нет подключения</h2>
+    <p id="sMsgP"></p>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <aside>
+    <div class="brand">
+      <span class="ico logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 6c4 1 7 3 9 6 1-4 4-7 11-8-3 2-5 5-6 9 3-1 5 0 6 1-3 0-6 1-8 3-2 2-5 3-9 2 2-1 3-2 3-4-2-3-4-6-6-9z"/></svg></span>
+      <h1>Ласточка</h1>
+      <span class="net" id="net" hidden>нет сети</span>
+      <button class="ico" id="setBtn" title="Мой профиль и настройки" aria-label="Мой профиль и настройки"><span id="meAv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span></button>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Поиск чатов и людей" aria-label="Поиск чатов и людей" autocomplete="off"></label>
+    <div class="pushbar" id="pushBar" hidden><span>🔔 Включите уведомления, чтобы не пропускать сообщения и звонки</span><button type="button" class="btn pri" id="pushOn">Включить</button><button type="button" class="ico" id="pushX" aria-label="Скрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="list"></div>
+    <button class="fab" id="newBtn" title="Новый чат" aria-label="Новый чат"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.5-4.5A8 8 0 1 1 9 19z"/><path d="M12 8v6M9 11h6"/></svg></button>
+  </aside>
+  <main>
+    <div class="welcome" id="welcome">
+      <div>
+        <svg viewBox="0 0 260 160" aria-hidden="true">
+          <path d="M10 140 Q130 110 250 140" stroke="var(--line)" stroke-width="3" fill="none"/>
+          <path d="M40 60c30 6 52 20 70 42 8-30 34-58 110-70-26 16-44 40-52 70 22-8 42-2 54 8-26 0-50 8-66 24-18 18-44 24-78 16 16-8 26-18 26-32-16-24-36-44-64-58z" fill="var(--ink)"/>
+          <path d="M110 102c6 10 14 14 26 12-8 8-20 10-30 6z" fill="var(--acc)"/>
+        </svg>
+        <h2>Выберите чат</h2>
+        <p>или начните новый — круглая кнопка внизу списка</p>
+      </div>
+    </div>
+    <div id="chat" hidden style="display:contents">
+      <header class="top">
+        <button class="ico back ghost" id="back" aria-label="Назад к чатам"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="who" id="whoBtn" aria-label="Информация о чате"><span id="hAv"></span><span class="mid"><span class="nm" id="hName" style="display:block"></span><span class="st" id="hSt" style="display:block"></span></span></button>
+        <button class="ico ghost" id="callA" title="Аудиозвонок" aria-label="Аудиозвонок" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+        <button class="ico ghost" id="callV" title="Видеозвонок" aria-label="Видеозвонок" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg></button>
+        <button class="ico ghost" id="fsBtn" title="Поиск в чате" aria-label="Поиск в чате"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      </header>
+      <div class="selbar" id="selBar" hidden>
+        <button type="button" class="ico ghost" id="selX" aria-label="Отменить выбор"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <b id="selN">Выбрано: 0</b>
+        <button type="button" class="ico ghost" id="selCopy" title="Копировать" aria-label="Копировать выбранные"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+        <button type="button" class="ico ghost" id="selFwd" title="Переслать" aria-label="Переслать выбранные"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0-5 5v6"/></svg></button>
+        <button type="button" class="ico ghost" id="selDel" title="Удалить" aria-label="Удалить выбранные"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+      </div>
+      <button class="pinbar" id="pinBar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg><span class="mid"><b>Закреплённое сообщение</b><span id="pinTxt"></span></span></button>
+      <div class="fsearch" id="fsWrap" hidden><input id="fq" type="search" placeholder="Найти в загруженной переписке" aria-label="Найти в переписке" autocomplete="off"></div>
+      <div id="feed" aria-live="polite"></div>
+      <button class="ico down" id="downBtn" hidden aria-label="К последним сообщениям"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="bar" id="ctxBar" hidden><svg id="ctxIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg><div><b id="ctxH"></b><span id="ctxT"></span></div><button class="ico ghost" id="ctxX" aria-label="Отменить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="menudim" id="menuDim" hidden></div>
+      <div class="emo" id="emo" hidden><div class="etabs" id="etabs"></div><div class="egrid" id="egrid"></div><div class="gifbox" id="gifBox" hidden><input type="search" id="gifQ" placeholder="Поиск GIF" aria-label="Поиск GIF" autocomplete="off"><div class="ggrid" id="gifGrid"></div><div class="gpow">GIF: GIPHY</div></div></div>
+      <div class="gest" id="gest" hidden>
+        <button type="button" class="ico ghost gx" id="gX" aria-label="Закрыть жесты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="gwrap"><video id="gv" playsinline muted autoplay></video><div class="glabel" id="gLabel" aria-live="polite"></div><div class="gload" id="gLoad"></div></div>
+        <div class="gside">
+          <p class="muted" id="gHint">Покажите жест в камеру и подержите секунду — фраза добавится в сообщение. Можно и просто нажать на фразу.</p>
+          <div class="gchips" id="gChips"></div>
+          <div class="btns" style="justify-content:flex-start"><button type="button" class="btn sec" id="gEdit">Изменить фразы</button><button type="button" class="btn sec" id="gClose">Закрыть камеру</button></div>
+        </div>
+      </div>
+      <div class="blkbar" id="blkBar" hidden><span>Вы заблокировали этого человека</span><button type="button" class="btn sec" id="blkUn">Разблокировать</button></div>
+      <form class="compose" id="form">
+        <label class="ico ghost attach" id="attBtn" title="Отправить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg><input type="file" id="file" accept="image/*" aria-label="Отправить фото или GIF"></label>
+        <button type="button" class="ico ghost" id="emoBtn" title="Эмодзи" aria-label="Эмодзи"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
+        <button type="button" class="ico ghost" id="gestBtn" title="Жесты → текст" aria-label="Распознавание жестов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-2.7L2.5 14a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg></button>
+        <textarea id="txt" rows="1" placeholder="Сообщение" aria-label="Сообщение" maxlength="4000"></textarea>
+        <button class="ico send" id="sendBtn" type="submit" aria-label="Отправить" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button>
+        <div class="holdbar" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="holdT">0:00</span><span class="holdhint" id="holdHint">‹ Влево — отмена</span></div>
+        <span class="lockhint" id="lockHint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 14 6-6 6 6"/></svg></span>
+        <button type="button" class="ico send" id="micBtn" hidden></button>
+      </form>
+      <div class="vmrec" id="vmRec" hidden><div class="vmc"><video id="vmV" playsinline muted autoplay></video><svg viewBox="0 0 100 100" aria-hidden="true"><circle id="vmRing" cx="50" cy="50" r="48"/></svg></div><div class="vmbot"><span class="dot" aria-hidden="true"></span><span id="vmT">0:00</span><button type="button" class="ico" id="vmFlip" title="Сменить камеру" aria-label="Сменить камеру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg></button></div></div>
+      <div class="rec" id="recBar" hidden>
+        <button type="button" class="ico ghost" id="recX" title="Отменить запись" aria-label="Отменить запись"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+        <span class="dot" aria-hidden="true"></span><span id="recT">0:00</span><span class="recHint">Идёт запись… нажмите ➤, чтобы отправить</span>
+        <button type="button" class="ico send" id="recSend" aria-label="Отправить голосовое"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="menu" hidden role="menu"></div>
+<div class="cmdim" id="cmenuDim" hidden></div><div id="cmenu" hidden role="menu"></div>
+<div id="toast" hidden role="status"></div>
+
+<dialog id="dNew"><div class="dlg">
+  <div class="dhead"><h3 id="newH">Новый чат</h3><button class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="newModes" class="btns" style="justify-content:flex-start">
+    <button type="button" class="btn sec" id="mkGroup">Создать группу</button>
+    <button type="button" class="btn sec" id="mkSaved">Избранное</button>
+    <button type="button" class="btn sec" id="mkContacts">📇 Из контактов</button>
+  </div>
+  <input type="text" id="gTitle" placeholder="Название группы" maxlength="60" hidden>
+  <input type="text" id="pq" placeholder="Найти человека по имени" autocomplete="off">
+  <div class="phfind" id="phFind" hidden><input type="tel" id="phQ" placeholder="Номер телефона, например +7 900 123-45-67" autocomplete="tel"><button type="button" class="btn pri" id="phGo">Найти</button></div>
+  <div class="plist" id="pList"></div>
+  <div class="invite" id="inviteBox">
+    <b>Пригласите друзей</b>
+    <p style="margin:0 0 10px">Отправьте свою ссылку: после регистрации у друга сразу откроется чат с вами.</p>
+    <div class="lnk"><span class="myLink"></span><button type="button" class="btn pri" data-share>Отправить ссылку</button></div>
+  </div>
+  <div class="btns" id="gBtns" hidden><button type="button" class="btn sec" id="gCancel">Назад</button><button type="button" class="btn pri" id="gCreate">Создать группу</button></div>
+</div></dialog>
+
+<dialog id="dInfo"><div class="dlg" id="infoBody"></div></dialog>
+
+<dialog id="dSet"><form class="dlg" id="setForm">
+  <div class="dhead"><h3>Мой профиль</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <button type="button" class="avpick" id="setAv" aria-label="Изменить фото профиля"><span id="setAvBox"></span><span>Изменить фото</span></button>
+  <label class="f">Имя<input type="text" id="setName" maxlength="40" required></label>
+  <label class="f">Мой номер телефона<input type="tel" id="setPhone" placeholder="+7 900 123-45-67" autocomplete="tel"></label>
+  <p class="muted" style="margin-top:-6px">Номер никому не показывается. По нему вас найдут те, у кого он записан в контактах.</p>
+  <label class="f">О себе<input type="text" id="setBio" maxlength="120" placeholder="Пара слов, которые увидят собеседники"></label>
+  <label class="tog">Оформление<select id="setTheme"><option value="">Как в системе</option><option value="light">Светлое</option><option value="dark">Тёмное</option></select></label>
+  <label class="tog">Звук новых сообщений<input type="checkbox" id="setSound"></label>
+  <label class="tog">Уведомления на этом устройстве<input type="checkbox" id="setNotif"></label>
+  <p class="muted" id="notifNote">Уведомления приходят, пока «Ласточка» открыта в браузере или свёрнута.</p>
+  <button type="button" class="btn sec" id="pushTest">🔔 Проверить уведомления</button>
+  <p class="muted" id="pushRes" hidden style="white-space:pre-line"></p>
+  <button type="button" class="btn sec wide" id="premBtn">⭐ Премиум</button>
+  <div class="invite"><b>Моя ссылка для друзей</b><div class="lnk"><span class="myLink"></span><button type="button" class="btn pri" data-share>Отправить</button></div></div>
+  <p class="muted" id="setMail"></p>
+  <div class="btns"><button type="button" class="btn danger" id="logout">Выйти</button><button class="btn pri">Сохранить</button></div>
+</form></dialog>
+
+<dialog id="dPrem"><div class="dlg" id="premBody"></div></dialog>
+
+<dialog id="dShare"><div class="dlg">
+  <div class="dhead"><h3>Пригласить друга</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p class="muted">После регистрации по этой ссылке у друга сразу откроется чат с вами.</p>
+  <input type="text" id="shLink" readonly aria-label="Ваша ссылка">
+  <div class="btns" style="justify-content:stretch"><button type="button" class="btn pri" id="shCopy" style="flex:1">Копировать ссылку</button><button type="button" class="btn sec" id="shSys" style="flex:1">Поделиться…</button></div>
+  <p class="muted" id="shOk" role="status" hidden></p>
+  <div class="shgrid">
+    <a id="shTg" target="_blank" rel="noopener" class="btn sec">Telegram</a>
+    <a id="shWa" target="_blank" rel="noopener" class="btn sec">WhatsApp</a>
+    <a id="shVk" target="_blank" rel="noopener" class="btn sec">ВКонтакте</a>
+    <a id="shMail" class="btn sec">Почта</a>
+  </div>
+</div></dialog>
+
+<dialog id="dConfirm"><div class="dlg">
+  <h3 id="cfH"></h3><p class="muted" id="cfP"></p>
+  <div class="btns"><button type="button" class="btn sec" data-close>Отмена</button><button type="button" class="btn pri" id="cfOk"></button></div>
+</div></dialog>
+
+<dialog id="lightbox"><img id="lbImg" alt="Фото"><button class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+
+<dialog id="dAv"><div class="dlg">
+  <div class="dhead"><h3 id="avH">Фото профиля</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="avprev" id="avPrev"></div>
+  <div class="btns" style="justify-content:center">
+    <label class="btn pri upl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Загрузить фото<input type="file" id="avFile" accept="image/*" aria-label="Загрузить фото"></label>
+    <button type="button" class="btn sec" id="avNone">Буквы имени</button>
+  </div>
+  <p class="muted">Или выберите зверька:</p>
+  <div class="anigrid" id="aniGrid"></div>
+  <p class="muted" id="avColH">Цвет фона:</p>
+  <div class="colors" id="avColors"></div>
+  <div class="btns"><button type="button" class="btn sec" data-close>Отмена</button><button type="button" class="btn pri" id="avOk">Готово</button></div>
+</div></dialog>
+
+<dialog id="dCrop"><div class="dlg">
+  <div class="dhead"><h3>Выберите, что будет на фото</h3></div>
+  <div class="cropbox"><canvas id="cropCv" width="560" height="560" aria-label="Фото: двигайте, чтобы выбрать область"></canvas></div>
+  <input type="range" id="cropZ" min="1" max="4" step="0.01" value="1" aria-label="Приблизить">
+  <p class="muted" style="text-align:center">Двигайте фото пальцем или мышкой, ползунком — приблизить</p>
+  <div class="btns"><button type="button" class="btn sec" data-close>Отмена</button><button type="button" class="btn pri" id="cropOk">Готово</button></div>
+</div></dialog>
+
+<dialog id="dFwd"><div class="dlg">
+  <div class="dhead"><h3>Переслать в…</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <input type="text" id="fwq" placeholder="Найти чат" autocomplete="off" aria-label="Найти чат">
+  <div class="plist" id="fwList"></div>
+</div></dialog>
+
+<div id="call" hidden role="dialog" aria-label="Звонок">
+  <video id="rv" autoplay playsinline></video>
+  <video id="lv" autoplay playsinline muted></video>
+  <div class="cinfo"><span id="cAv"></span><h2 id="cName"></h2><p id="cSt"></p></div>
+  <div class="cbtns" id="cIn">
+    <span><button type="button" class="cb red" id="cDecl" aria-label="Отклонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(135deg)"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>Отклонить</span>
+    <span><button type="button" class="cb green" id="cAccA" aria-label="Ответить без видео"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>Без видео</span>
+    <span id="cAccVw"><button type="button" class="cb green" id="cAccV" aria-label="Ответить с видео"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg></button>С видео</span>
+  </div>
+  <div class="cbtns" id="cAct" hidden>
+    <span><button type="button" class="cb" id="cMic" aria-label="Выключить микрофон" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>Микрофон</span>
+    <span id="cCamW"><button type="button" class="cb" id="cCam" aria-label="Выключить камеру" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg></button>Камера</span>
+    <span id="cFlipW"><button type="button" class="cb" id="cFlip" aria-label="Сменить камеру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2M14 9v2h-2M10 17v-2h2"/></svg></button>Повернуть</span>
+    <span><button type="button" class="cb red" id="cHang" aria-label="Завершить звонок"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(135deg)"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>Завершить</span>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
