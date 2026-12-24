@@ -562,6 +562,97 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 .msg.fcur mark.hi{background:#ffb300;color:#000;outline:2px solid #fff;border-radius:3px}
 @keyframes fcur{0%{transform:scale(1)}30%{transform:scale(1.04)}100%{transform:scale(1)}}
 
+/* редактор фото */
+.pkedb{position:absolute;left:6px;bottom:6px;width:32px;height:32px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;border:1.5px solid #fff8}
+.pkedb svg{width:16px;height:16px}.pkedb.did{background:var(--acc);border-color:#fff}
+.pkvedit{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 44px);left:50%;transform:translateX(-50%);background:#fff;color:#000;border-radius:22px;padding:11px 20px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 16px #0006}
+.pkvedit svg{width:18px;height:18px}.pkvedit[hidden]{display:none}
+.pked{position:fixed;inset:0;z-index:12;background:#000;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);-webkit-user-select:none;user-select:none}
+.pked[hidden]{display:none}
+.edtop{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px}
+.edlink{color:#fff;font-size:16px;padding:10px 14px;border-radius:20px;background:none}
+.edlink.pri{background:var(--acc);font-weight:700;padding:10px 20px}
+.edtop .ico{color:#fff;background:#ffffff1a;width:42px;height:42px;border-radius:50%}.edtop .ico:disabled{opacity:.3}.edtop .ico svg{width:22px;height:22px}
+.edstage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none}
+#edCv{position:absolute;touch-action:none}
+.edcrop{position:absolute;overflow:hidden;touch-action:none}.edcrop[hidden]{display:none}
+.edbox{position:absolute;box-shadow:0 0 0 9999px #000a;outline:1.5px solid #fff;cursor:move;
+ background:linear-gradient(to right,transparent calc(33.33% - .5px),#fff8 0,#fff8 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#fff8 0,#fff8 calc(66.66% + .5px),transparent 0),linear-gradient(to bottom,transparent calc(33.33% - .5px),#fff8 0,#fff8 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#fff8 0,#fff8 calc(66.66% + .5px),transparent 0)}
+.edbox i{position:absolute;width:26px;height:26px;border:4px solid #fff}
+.edbox i::before{content:'';position:absolute;inset:-16px}
+.edbox i[data-h=nw]{left:-2px;top:-2px;border-right:0;border-bottom:0}.edbox i[data-h=ne]{right:-2px;top:-2px;border-left:0;border-bottom:0}
+.edbox i[data-h=sw]{left:-2px;bottom:-2px;border-right:0;border-top:0}.edbox i[data-h=se]{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.edpanel{padding:8px 12px 0;min-height:104px}
+.edp{display:flex;flex-direction:column;gap:10px}.edp[hidden]{display:none}
+.edrow{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}.edrow::-webkit-scrollbar{display:none}
+.edrow button{flex:none;background:#ffffff1f;color:#fff;border-radius:18px;padding:9px 14px;font-size:14px;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.edrow button svg{width:18px;height:18px}
+.edrow button.on{background:#fff;color:#000}.edrow button:disabled{opacity:.35}
+.edsl{display:flex;align-items:center;gap:12px;font-size:13px;color:#fffc}.edsl input{flex:1;accent-color:var(--acc)}
+.edp[data-p=fx] .edsl{display:grid;grid-template-columns:110px 1fr}
+.edcols{display:flex;gap:12px;justify-content:center;padding:2px 0 4px}
+.edcols button{width:30px;height:30px;border-radius:50%;border:2px solid #fff6;flex:none}
+.edcols button.on{border-color:#fff;box-shadow:0 0 0 3px var(--acc);transform:scale(1.12)}
+#edTxt{flex:1;min-width:0;height:40px;border-radius:12px;border:0;background:#ffffff1f;color:#fff;padding:0 12px;font-size:16px}
+#edTxt::placeholder{color:#fff8}
+.edfx{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.edfx::-webkit-scrollbar{display:none}
+.edfx button{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#fffb;background:none;padding:0}
+.edfx canvas{width:58px;height:58px;border-radius:10px;border:2px solid transparent}
+.edfx button.on canvas{border-color:var(--acc)}.edfx button.on{color:#fff;font-weight:700}
+.edtabs{display:flex;justify-content:space-around;padding:6px 4px 8px;border-top:1px solid #ffffff1a;margin-top:10px}
+.edtabs button{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff9;font-size:12px;background:none;padding:6px 10px}
+.edtabs button.on{color:var(--acc)}.edtabs svg{width:24px;height:24px}
+
+/* загрузка: кольца и проценты */
+@keyframes uplspin{to{transform:rotate(360deg)}}
+.uplspin{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:currentColor;border-right-color:currentColor;animation:uplspin .8s linear infinite;pointer-events:none}
+.uplbox{position:relative;width:34px;height:34px;display:block}
+.uplring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.uplring circle{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:113.1;opacity:.95;transition:stroke-dashoffset .3s}
+.uplbox .uplspin{inset:-5px;border-width:2px;opacity:.45}
+.voice.upl .vplay{color:var(--acc)}.msg:not(.me) .voice.upl .vplay{color:#fff}
+.voice.upl .vbar i{width:0}
+.upltx{font-size:12px;opacity:.85;margin-top:4px}
+.upltx2{flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vmsg.upl{cursor:default}.vmsg.upl video{opacity:.75}
+.uplmid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;background:#0004;font-weight:700;font-size:14px;text-shadow:0 1px 3px #0008}
+.uplmid .uplbox{width:56px;height:56px}
+/* кружок у получателя: пока грузится — кольцо; ошибка — повтор */
+.vmload,.vmerr{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff;pointer-events:none}
+.vmload .uplspin{position:relative;inset:auto;width:48px;height:48px;border-width:4px;box-shadow:0 0 0 999px #0003}
+.vmsg[data-vm]:not(.ld):not(.err) .vmload{display:flex}
+.vmsg.err .vmerr{display:flex;flex-direction:column;gap:4px;font-size:34px;background:#0006}.vmerr small{font-size:12px}
+/* голосовое у получателя: кольцо вокруг кнопки, пока грузится */
+.vplay{position:relative}.vplay .uplspin{inset:-4px;display:none;color:var(--acc)}.msg.me .vplay .uplspin{color:#fff}
+.voice.load .vplay .uplspin{display:block}
+.pkimgb{display:block;width:100%;height:100%;padding:0;border:0;background:none;border-radius:inherit}.pkimgb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.vplay .uplbox{width:30px;height:30px}.vplay .uplbox svg.uplring{width:100%;height:100%;position:absolute;inset:0}
+
+/* смайлики — под строкой ввода, высотой с клавиатуру: строка не прыгает */
+.emo{height:var(--kbH,300px);display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));flex:none}
+.emo[hidden]{display:none}
+.emo .egrid{flex:1;min-height:0;max-height:none;align-content:start}
+.emo .gifbox{flex:1;min-height:0}.emo .gifbox .ggrid{flex:1;min-height:0;max-height:none}
+.emo.kbon{height:min(var(--kbH,300px),42%)}
+.emo:not([hidden])~*{}
+form.compose:has(+ .emo:not([hidden])){padding-bottom:8px}
+@media (max-height:430px){.emo{height:min(var(--kbH,300px),55dvh)}}
+/* полоска проигрывателя */
+.plbar{position:relative;display:flex;align-items:center;gap:4px;padding:2px 6px 2px 4px;background:var(--bg);border-bottom:1px solid var(--line);min-height:44px;flex:none;z-index:3}
+.plbar[hidden]{display:none}
+.plbar .ico{width:40px;min-width:40px;height:40px;color:var(--acc)}.plbar svg{width:22px;height:22px}
+.plbar .pa{display:none}.plbar.play .pa{display:block}.plbar.play .pl{display:none}
+.plgo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;background:none;padding:2px 4px;text-align:left;line-height:1.25}
+.plgo b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plgo>span{font-size:12px;color:var(--mute);white-space:nowrap}
+.plline{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}.plline i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s linear}
+.ratebtn{flex:none;font-size:12px;font-weight:800;border-radius:10px;padding:4px 7px;background:var(--accSoft);color:var(--acc);min-width:38px;line-height:1.2}
+.voice .vrate{display:none;margin-left:auto}.voice.on .vrate{display:inline-block}
+.msg.me .voice .vrate{background:#ffffff33;color:#fff}
+.lbrate{position:absolute;z-index:3;right:calc(env(safe-area-inset-right,0px) + 16px);bottom:calc(env(safe-area-inset-bottom,0px) + 90px);display:none;background:#000a;color:#fff;font-size:15px;padding:8px 12px;border-radius:16px;border:1px solid #fff5}
+#lightbox.isvid .lbrate{display:block}
+aside .plbar{background:transparent;color:inherit;border-bottom-color:#ffffff1f}aside .plgo b{color:inherit}aside .plgo>span{color:inherit;opacity:.7}.plgo{color:inherit}
+
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -621,6 +712,7 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
   </div>
 </div>
 
+<div class="plbar" id="plBar" hidden><button type="button" class="ico ghost" id="plPlay" aria-label="Пауза / продолжить"><svg viewBox="0 0 24 24" fill="currentColor"><path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button type="button" class="plgo" id="plGo"><b id="plWho"></b><span><span id="plWhat"></span> · <span id="plTime">0:00</span></span></button><button type="button" class="ratebtn plrate" id="plRate" aria-label="Скорость">1×</button><button type="button" class="ico ghost" id="plX" aria-label="Остановить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><i class="plline"><i id="plProg"></i></i></div>
 <div class="app" id="app">
   <aside>
     <div class="brand">
@@ -805,11 +897,27 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
   <button type="button" class="btn sec" id="pkMore">＋ Добавить ещё</button>
   <input type="text" id="pkCap" placeholder="Подпись (необязательно)" maxlength="1000" autocomplete="off" spellcheck="true">
   <button type="button" class="btn pri" id="pkSend">Отправить</button>
-  <div class="pkview" id="pkView" hidden><img id="pkImg" alt="Предпросмотр"><video id="pkVid" controls playsinline hidden></video><button type="button" class="pkchk big" id="pkVChk" aria-label="Выбрать"></button><button type="button" class="pkx" id="pkVX" aria-label="Закрыть предпросмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="lbhint">Нажмите на фото или смахните вниз, чтобы вернуться</div></div>
+  <div class="pkview" id="pkView" hidden><img id="pkImg" alt="Предпросмотр"><video id="pkVid" controls playsinline hidden></video><button type="button" class="pkchk big" id="pkVChk" aria-label="Выбрать"></button><button type="button" class="pkx" id="pkVX" aria-label="Закрыть предпросмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="pkvedit" id="pkVEd" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Изменить</button><div class="lbhint">Нажмите на фото или смахните вниз, чтобы вернуться</div></div>
+  <div class="pked" id="pkEd" hidden>
+   <div class="edtop"><button type="button" class="edlink" id="edCancel">Отмена</button><button type="button" class="ico" id="edUndo" aria-label="Отменить последнее действие" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" class="edlink pri" id="edDone">Готово</button></div>
+   <div class="edstage" id="edStage"><canvas id="edCv"></canvas><div class="edcrop" id="edCrop" hidden><div class="edbox" id="edBox"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div>
+   <div class="edpanel">
+    <div class="edp" data-p="crop"><div class="edrow"><button type="button" data-ed="rot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Повернуть</button><button type="button" data-ed="flip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7 3 12l5 5zM16 7l5 5-5 5z"/></svg>Отразить</button><button type="button" data-ed="reset">Сбросить всё</button></div>
+     <div class="edrow"><button type="button" data-ar="0">Свободно</button><button type="button" data-ar="1">1:1</button><button type="button" data-ar="0.75">3:4</button><button type="button" data-ar="1.3333333333333333">4:3</button><button type="button" data-ar="0.5625">9:16</button><button type="button" data-ar="1.7777777777777777">16:9</button></div></div>
+    <div class="edp" data-p="draw" hidden><div class="edrow"><button type="button" data-br="pen">Ручка</button><button type="button" data-br="mark">Маркер</button><button type="button" data-br="neon">Неон</button></div>
+     <label class="edsl">Толщина<input type="range" id="edBw" min="2" max="40" value="8"></label><div class="edcols"></div></div>
+    <div class="edp" data-p="text" hidden><div class="edrow"><input id="edTxt" type="text" placeholder="Коснитесь фото или пишите здесь" maxlength="200" autocomplete="off" enterkeyhint="done"><button type="button" id="edTbg">Фон</button><button type="button" id="edTdel" disabled>Удалить</button></div>
+     <label class="edsl">Размер<input type="range" id="edTs" min="3" max="20" value="7"></label><div class="edcols"></div></div>
+    <div class="edp" data-p="fx" hidden><div class="edfx" id="edFx"></div>
+     <label class="edsl">Яркость<input type="range" data-adj="b" min="-40" max="40" value="0"></label><label class="edsl">Контраст<input type="range" data-adj="c" min="-50" max="50" value="0"></label>
+     <label class="edsl">Насыщенность<input type="range" data-adj="s" min="-100" max="100" value="0"></label><label class="edsl">Тепло<input type="range" data-adj="w" min="-100" max="100" value="0"></label></div>
+   </div>
+   <div class="edtabs" id="edTabs"><button type="button" data-m="crop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>Обрезка</button><button type="button" data-m="draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Рисунок</button><button type="button" data-m="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Текст</button><button type="button" data-m="fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Фильтры</button></div>
+  </div>
 </div></dialog>
 <dialog id="lightbox"><img id="lbImg" alt="Фото" draggable="false"><video id="lbVid" controls playsinline hidden></video>
 <div class="lbtop"><button class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="lbinfo" id="lbInfo"></div></div>
-<button type="button" class="lbseen" id="lbSeen" hidden></button>
+<button type="button" class="lbseen" id="lbSeen" hidden></button><button type="button" class="ratebtn lbrate" id="lbRate" aria-label="Скорость видео">1×</button>
 <div class="lbbar" id="lbBar">
  <button type="button" data-lb="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Скачать</button>
  <button type="button" data-lb="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Поделиться</button>
@@ -866,6 +974,6 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=74cfabe411"></script>
+<script src="app.js?v=8876a106b1"></script>
 </body>
 </html>
