@@ -191,7 +191,11 @@ dialog::backdrop{background:#000a}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;font-size:15px;max-width:calc(100vw - 32px);text-align:center}
 #lightbox{background:#000;width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0}
 #lightbox img{width:100%;height:100%;object-fit:contain}
-#lightbox button{position:absolute;top:12px;right:12px;background:#fff3;color:#fff}
+#lightbox{margin:0;padding:0;inset:0;border:0;overflow:hidden;touch-action:none}
+#lightbox button{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 14px);width:48px;height:48px;border-radius:50%;background:#0009;color:#fff;border:1px solid #fff6}
+#lightbox button svg{width:26px;height:26px}
+#lightbox img{transition:transform .15s}
+#lightbox .lbhint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center;color:#fffa;font-size:13px;pointer-events:none}
 .hi{background:#ffe600;color:#17181f;border-radius:3px}
 @media(max-width:780px){
 .app{grid-template-columns:minmax(0,1fr)}
@@ -628,7 +632,7 @@ form.compose textarea::placeholder{white-space:nowrap;overflow:hidden;text-overf
   <div class="btns"><button type="button" class="btn sec" data-close>Отмена</button><button type="button" class="btn pri" id="cfOk"></button></div>
 </div></dialog>
 
-<dialog id="lightbox"><img id="lbImg" alt="Фото"><button class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="lightbox"><img id="lbImg" alt="Фото"><div class="lbhint">Нажмите или смахните вниз, чтобы закрыть</div><button class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
 
 <dialog id="dAv"><div class="dlg">
   <div class="dhead"><h3 id="avH">Фото профиля</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
