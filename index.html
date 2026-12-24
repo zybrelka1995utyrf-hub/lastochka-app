@@ -549,6 +549,8 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 .updbar{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;gap:12px;align-items:center;background:var(--side);color:#fff;border-radius:24px;padding:6px 6px 6px 16px;box-shadow:0 6px 24px #0005;font-size:14px;white-space:nowrap}
 .updbar button{background:var(--acc);color:#fff;border-radius:18px;padding:8px 14px;font-weight:700}
 .updbar[hidden]{display:none}
+.dlg.upd{text-align:center;align-items:center;max-width:360px}.dlg.upd h3{margin:0}.dlg.upd p{margin:0}.updico{font-size:44px;line-height:1}.dlg.upd .btns{width:100%;display:flex;gap:8px}.dlg.upd .btns .btn{flex:1}
+.updico{width:64px;height:64px;border-radius:16px}
 
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
@@ -774,6 +776,8 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 </div></dialog>
 
 <div class="updbar" id="updBar" hidden><span>Вышло обновление «Ласточки»</span><button type="button" id="updGo">Обновить</button></div>
+<dialog id="dUpd"><div class="dlg upd"><img class="updico" src="icon-192.png" alt=""><h3>Вышла новая версия «Ласточки»</h3><p class="muted">Обновить сейчас? Это займёт пару секунд, переписка и недописанный текст сохранятся. Что изменилось — в Настройки → «Что нового».</p>
+<div class="btns"><button type="button" class="btn sec" id="updNo">Позже</button><button type="button" class="btn pri" id="updYes">Обновить</button></div></div></dialog>
 <dialog id="dLook"><div class="dlg" id="lookBody"></div></dialog>
 <dialog id="dNews"><div class="dlg" id="newsBody"></div></dialog>
 <dialog id="dSeen"><div class="dlg" id="seenBody"></div></dialog>
@@ -852,6 +856,6 @@ form.compose>.send{width:48px;min-width:48px;height:48px;border-radius:50%}
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=cce5c3c154"></script>
+<script src="app.js?v=ca69896526"></script>
 </body>
 </html>
