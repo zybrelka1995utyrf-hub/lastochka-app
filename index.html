@@ -708,6 +708,10 @@ dialog.stfull{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;
 .stbtn{background:#fff2;color:#fff;border-radius:22px;padding:10px 16px;font-size:15px;font-weight:600;flex:none}
 .stwho .av{width:38px!important;height:38px!important;flex:none;font-size:16px}.sttop{padding-top:8px;padding-bottom:16px}
 .stwho .av{display:grid!important;place-items:center;line-height:1}
+.ownstats{background:var(--them);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.osh{display:flex;align-items:center;justify-content:space-between;font-weight:700;margin-bottom:4px}.osh .ico{width:34px;height:34px;font-size:18px}
+.osr{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}.osr b{font-variant-numeric:tabular-nums}
+.osn{margin:6px 0 0!important;font-size:12px}
 
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
@@ -894,6 +898,7 @@ dialog.stfull{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;
 <dialog id="dSet"><form class="dlg" id="setForm">
   <div class="dhead"><h3>Мой профиль</h3><button type="button" class="ico ghost" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <button type="button" class="avpick" id="setAv" aria-label="Изменить фото профиля"><span id="setAvBox"></span><span>Изменить фото</span></button>
+  <div class="ownstats" id="ownStats" hidden></div>
   <label class="f">Имя<input type="text" id="setName" maxlength="40" required></label>
   <label class="f">Мой номер телефона<input type="tel" id="setPhone" placeholder="+7 900 123-45-67" autocomplete="tel"></label>
   <p class="muted" style="margin-top:-6px">Номер никому не показывается. По нему вас найдут те, у кого он записан в контактах.</p>
@@ -1044,6 +1049,6 @@ dialog.stfull{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=ab03f06039"></script>
+<script src="app.js?v=6b1c1b62b9"></script>
 </body>
 </html>
