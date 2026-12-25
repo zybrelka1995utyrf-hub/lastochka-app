@@ -713,6 +713,25 @@ dialog.stfull{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;
 .osr{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}.osr b{font-variant-numeric:tabular-nums}
 .osn{margin:6px 0 0!important;font-size:12px}
 
+/* истории: надписи, отрезок видео */
+.stht{margin-left:auto;min-width:44px;height:44px;border-radius:22px;background:#fff2;color:#fff;font:800 17px system-ui;padding:0 12px}.stht+.stht{margin-left:0}
+.stnhead #stNewInfo{flex:1;min-width:0}
+.stbox{position:relative;overflow:hidden;border-radius:14px;flex:none;touch-action:none}
+.stbox>img,.stbox>video{display:block;width:100%!important;height:100%!important;object-fit:cover!important}
+.stbox>textarea{position:absolute;inset:0;margin:auto;width:86%;height:60%}
+.stov{position:absolute;inset:0;pointer-events:none}
+.ovt{position:absolute;transform:translate(-50%,-50%);max-width:92%;width:max-content;text-align:center;font-weight:800;line-height:1.15;white-space:pre-wrap;overflow-wrap:anywhere;padding:.12em .4em;border-radius:.3em;pointer-events:auto;font-family:system-ui,-apple-system,sans-serif}
+.ovt.plain{text-shadow:0 1px 6px #000a}.ovt.outline{paint-order:stroke fill}
+.ovt.sel{outline:2px dashed #fffc;outline-offset:3px}.ovt i{opacity:.6;font-style:normal}
+#stView .ovt{pointer-events:none}
+.stovbar{display:flex;flex-direction:column;gap:8px;padding:8px 12px 0}
+.ovrow{display:flex;gap:8px;align-items:center;justify-content:center}.ovrow input{flex:1;min-width:0;border-radius:22px;border:1px solid #fff4;background:#fff1;color:#fff;padding:10px 14px;font-size:16px}
+.ovcols{display:flex;gap:8px}.ovcols button{width:30px;height:30px;border-radius:50%;border:2px solid #fff6}.ovcols button.on{border-color:#fff;transform:scale(1.18)}
+.sttrim{padding:6px 14px 0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.strow{display:flex;align-items:center;gap:10px}.strow span{width:56px;opacity:.8}.strow input{flex:1;accent-color:var(--acc)}.strow b{width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.stsplit{display:flex;gap:8px;align-items:center;padding:4px 0}.stsplit input{width:20px;height:20px;accent-color:var(--acc)}
+.stmedia{display:grid;place-items:center}
+
 .tabs{display:flex;background:var(--side2);border-radius:14px;padding:4px;margin:0 0 14px}
 .tabs button{flex:1;min-height:42px;border-radius:10px;color:var(--sideMute);font-weight:600}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -947,8 +966,18 @@ dialog.stfull{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;
 <input type="file" id="stFile" accept="image/*,video/*" hidden>
 <dialog id="dStAdd"><div class="dlg" id="stAddBody"></div></dialog>
 <dialog id="dStNew" class="stfull"><div class="stnwrap">
-  <div class="stnhead"><button type="button" class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="stNewInfo"></span></div>
+  <div class="stnhead"><button type="button" class="ico" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="stNewInfo"></span><button type="button" class="stht" id="stEdit" aria-label="Редактировать фото">✏️</button><button type="button" class="stht" id="stAddTx" aria-label="Добавить надпись">Aa</button></div>
   <div class="ststage" id="stStage"></div>
+  <div class="stovbar" id="stOvBar" hidden>
+    <div class="ovrow"><input id="ovIn" maxlength="100" placeholder="Текст надписи" enterkeyhint="done"><button type="button" class="stbtn" id="ovOk">Готово</button></div>
+    <div class="ovrow"><div class="ovcols" id="ovCols"></div></div>
+    <div class="ovrow"><button type="button" class="stbtn" id="ovSt">Стиль</button><button type="button" class="stbtn" id="ovMin" aria-label="Меньше">A−</button><button type="button" class="stbtn" id="ovMax" aria-label="Больше">A+</button><button type="button" class="stbtn" id="ovDel" aria-label="Удалить надпись">🗑</button></div>
+  </div>
+  <div class="sttrim" id="stTrim" hidden>
+    <div class="strow"><span>Начало</span><input type="range" id="stA" min="0" step="0.5"><b id="stAt">0:00</b></div>
+    <div class="strow"><span>Конец</span><input type="range" id="stB" min="0" step="0.5"><b id="stBt">0:00</b></div>
+    <label class="stsplit" id="stSplitL" hidden><input type="checkbox" id="stSplit" checked> <span id="stSplitT"></span></label>
+  </div>
   <div class="sttxcol" id="stTxCol" hidden></div>
   <div class="stnfoot"><input id="stCap" maxlength="200" placeholder="Подпись…"><button type="button" class="btn pri" id="stPub">Опубликовать</button></div>
 </div></dialog>
@@ -1049,6 +1078,6 @@ dialog.stfull{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=6b1c1b62b9"></script>
+<script src="app.js?v=e1f8b2f83c"></script>
 </body>
 </html>
