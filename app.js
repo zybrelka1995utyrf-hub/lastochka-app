@@ -1417,4 +1417,4 @@ firebase/app/dist/esm/index.esm.js:
    *)
 */
 
-;window.LASTOCHKA_VER='26.12 01:14 (МСК)';
+;window.LASTOCHKA_VER='26.12 11:44 (МСК)';
